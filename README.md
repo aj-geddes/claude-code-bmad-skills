@@ -13,6 +13,8 @@
 
 Documentation site: https://aj-geddes.github.io/claude-code-bmad-skills
 
+📘 **Hướng dẫn sử dụng (tiếng Việt):** [docs/huong-dan-su-dung.md](docs/huong-dan-su-dung.md)
+
 ---
 
 ## 🎯 Attribution & Credit

@@ -29,6 +29,7 @@ highlighter: rouge
 # Header navigation - limit pages shown in navbar
 header_pages:
   - getting-started.md
+  - huong-dan-su-dung.md
   - skills/index.md
   - subagent-patterns.md
   - examples/index.md
