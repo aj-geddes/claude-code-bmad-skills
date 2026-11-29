@@ -91,6 +91,12 @@ needs for implementation. Fill every required section:
 As-a / I-want / so-that. One sentence each. Role is the actor who benefits; capability is
 the specific action; value is the business or user outcome. Keep it precise.
 
+**Clarifications (CQ)**
+List every CQ that affects this story: `- [ ] CQ-NNN — <title> (Open)` or
+`- [x] CQ-NNN — <outcome> (Provisional, review: <trigger>)`. If a source is ambiguous and
+no CQ exists yet, do NOT guess — write `- [ ] CQ-? — <question> (needs raising)` and report
+it to the orchestrator, who raises it with `bmad-cq`. Write `- none` when nothing is open.
+
 **Acceptance Criteria** — LOCKED
 Numbered, independently testable outcomes (not tasks). 3-7 criteria. More than 7 is a sign
 the story is too large — surface the concern to the orchestrator rather than expanding scope.
@@ -201,6 +207,7 @@ AC count: N
 Owned scope: [list of paths]
 Sizing flag: none | SPLIT RECOMMENDED — <reason>
 Source citation gaps: none | <what could not be sourced>
+Open CQs: none | <CQ ids or questions needing bmad-cq>
 ```
 
 The orchestrator reads this summary to decide whether to proceed, request a split, or escalate

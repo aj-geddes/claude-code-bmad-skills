@@ -8,6 +8,7 @@
 set -u
 
 OUT="${1:-bmad-output}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Colors (degrade gracefully if not a TTY)
 if [ -t 1 ]; then
@@ -81,15 +82,25 @@ done
 STORY_COUNT=0
 READY_COUNT=0
 BEYOND_COUNT=0
+CQ_BLOCKED_COUNT=0
+CQ_BLOCKED_IDS=""
 if [ -n "$STORY_DIR" ]; then
   for sf in "$STORY_DIR"/*.story.md; do
     [ -e "$sf" ] || continue
     STORY_COUNT=$((STORY_COUNT+1))
-    # Read the Status line (first match of "ready-for-dev" / status field)
-    if grep -qiE '^(status:|## *status)' "$sf" 2>/dev/null; then
-      st=$(grep -iE 'ready-for-dev|in-progress|review|done|backlog' "$sf" 2>/dev/null | head -1 | tr '[:upper:]' '[:lower:]')
-    else
-      st=""
+    # Read the VALUE of the status field: "**Status:** x", "status: x" or "## Status" + next line.
+    # (Only the first word after the label — the template's lifecycle comment must not count.)
+    st=$(awk '
+      { sub(/\r$/, "") }
+      want && NF { print; exit }
+      tolower($0) ~ /^\*\*status:\*\*/ { sub(/^\*\*[Ss]tatus:\*\*[ \t]*/, ""); print; exit }
+      tolower($0) ~ /^status:/            { sub(/^[Ss]tatus:[ \t]*/, ""); print; exit }
+      tolower($0) ~ /^## *status/         { want = 1 }
+    ' "$sf" 2>/dev/null | awk '{ print tolower($1) }' | tr -d '"`*')
+    # Open CQs listed in the story's "## Clarifications (CQ)" section block ready-for-dev
+    if grep -qE '^[[:space:]]*- \[ \] *CQ-[0-9]+' "$sf" 2>/dev/null; then
+      CQ_BLOCKED_COUNT=$((CQ_BLOCKED_COUNT+1))
+      CQ_BLOCKED_IDS="${CQ_BLOCKED_IDS}${CQ_BLOCKED_IDS:+,}$(basename "$sf" | grep -oE '^[0-9]+\.[0-9]+')"
     fi
     case "$st" in
       *in-progress*|*review*|*done*) BEYOND_COUNT=$((BEYOND_COUNT+1)); READY_COUNT=$((READY_COUNT+1)) ;;
@@ -104,6 +115,17 @@ else
   HAS_STORIES=1
 fi
 echo ""
+
+# --- Clarification questions (bmad-cq) ---
+CQ_OPEN=0; CQ_PROV=0
+CQ_LOG="$OUT/cq-log.md"
+if [ -f "$CQ_LOG" ]; then
+  eval "$(sh "$SCRIPT_DIR/../../bmad-cq/scripts/cq-count.sh" "$CQ_LOG" 2>/dev/null | grep -E '^(OPEN|PROVISIONAL)=[0-9]+$')"
+  CQ_OPEN=${OPEN:-0}; CQ_PROV=${PROVISIONAL:-0}
+  printf "  ${GREEN}[x]${NC} %-22s ${GRAY}%s (%d Open, %d Provisional; %d stories blocked)${NC}
+"     "cq-log" "$CQ_LOG" "$CQ_OPEN" "$CQ_PROV" "$CQ_BLOCKED_COUNT"
+  echo ""
+fi
 
 # --- Track detection (from decision-log) ---
 TRACK="unknown"
@@ -155,3 +177,7 @@ echo "HAS_STORIES=$([ $HAS_STORIES -eq 0 ] && echo 1 || echo 0)"
 echo "STORY_COUNT=${STORY_COUNT}"
 echo "READY_COUNT=${READY_COUNT}"
 echo "BEYOND_COUNT=${BEYOND_COUNT}"
+echo "CQ_OPEN=${CQ_OPEN}"
+echo "CQ_PROVISIONAL=${CQ_PROV}"
+echo "CQ_BLOCKED_COUNT=${CQ_BLOCKED_COUNT}"
+echo "CQ_BLOCKED_IDS=${CQ_BLOCKED_IDS}"

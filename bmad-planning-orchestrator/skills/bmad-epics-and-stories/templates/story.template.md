@@ -27,6 +27,14 @@ As a **{{user type / role}}**,
 I want **{{capability}}**,
 so that **{{business value}}**.
 
+## Clarifications (CQ)
+
+<!-- Managed by bmad-cq. Any OPEN item blocks ready-for-dev. Provisional decisions do not block,
+     but every dependent AC / Dev Note cites [Source: cq-log.md#CQ-NNN (provisional)].
+     Leave "none" when the story has no open question. -->
+
+- none
+
 ## Acceptance Criteria
 
 <!-- LOCKED. Numbered, testable. External dev tools must not edit. -->

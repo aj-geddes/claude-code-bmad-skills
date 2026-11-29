@@ -134,6 +134,10 @@ paths:
   stories_folder: "${OUTPUT_FOLDER}/stories"
   decision_log: "${OUTPUT_FOLDER}/decision-log.md"
   project_context: "${OUTPUT_FOLDER}/project-context.md"
+  cq_log: "${OUTPUT_FOLDER}/cq-log.md"
+cq:
+  decider: "user"
+  gate_mode: "story"
 languages:
   communication: "English"
   document_output: "English"
@@ -160,6 +164,8 @@ seed_if_empty() {
 
 seed_if_empty "$DECISION_LOG" "${TEMPLATE_DIR}/decision-log.template.md" "Decision Log"
 seed_if_empty "$PROJECT_CONTEXT" "${TEMPLATE_DIR}/project-context.template.md" "Project Context"
+# cq-log.md — clarification questions with provisional decisions (bmad-cq)
+seed_if_empty "${OUTPUT_FOLDER}/cq-log.md" "${SKILL_DIR}/../bmad-cq/templates/cq-log.template.md" "CQ Log"
 
 echo ""
 echo -e "${GREEN}${BOLD}Workspace ready.${NC}"

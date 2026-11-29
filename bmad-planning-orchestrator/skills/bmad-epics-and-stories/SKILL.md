@@ -97,7 +97,9 @@ vs. completion rate. See [REFERENCE.md](REFERENCE.md) for the split heuristics.
    `bash ${CLAUDE_PLUGIN_ROOT}/scripts/scope-conflict-check.sh bmad-output/stories/`
    Resolve any overlapping Owned Scope before marking stories parallel-safe.
 7. **Set status** — `backlog` while drafting; flip to `ready-for-dev` only when every section
-   is complete, ACs are testable, scope is declared, and the conflict check is clean.
+   is complete, ACs are testable, scope is declared, the conflict check is clean, and
+   `## Clarifications (CQ)` lists **no Open CQ** (Provisional is fine — cite it). Open CQ →
+   stay `backlog` and route to `bmad-cq` to have the user decide.
 8. **Log + hand off** — append decisions to `decision-log.md`; tell the user which stories are
    `ready-for-dev` and hand off to the external dev tool. Do NOT implement.
 
@@ -150,6 +152,14 @@ Output: bmad-output/stories/2.*.story.md, status: backlog.
 - [templates/story.template.md](templates/story.template.md)
 - `${CLAUDE_PLUGIN_ROOT}/skills/bmad-epics-and-stories/scripts/generate-story-id.sh` — next `{epic}.{story}` ID + slug.
 - `${CLAUDE_PLUGIN_ROOT}/scripts/scope-conflict-check.sh` — shared Owned-Scope overlap checker.
+
+## Open questions → CQ
+
+Ambiguous, missing or contradictory requirement — or two+ materially different options
+(behavior, data, security, cost)? Do **not** guess and do not write "TBD": raise a CQ with
+`bmad-cq` (options, reversal cost, recommendation) and let the user decide, Provisional or
+Confirmed. Cite the decision as `[Source: cq-log.md#CQ-NNN (provisional)]`. Small, easily
+reversible details with no behavioral impact may be decided inline and labelled `[Inference]`.
 
 > ---
 > Part of the **BMAD Planning & Orchestrator** plugin — a Claude Code harness for the **BMAD Method** by the **BMAD Code Organization** (https://github.com/bmad-code-org/BMAD-METHOD). Implements the spirit of `bmad-create-epics-and-stories`. All methodology credit belongs to the BMAD Code Organization.

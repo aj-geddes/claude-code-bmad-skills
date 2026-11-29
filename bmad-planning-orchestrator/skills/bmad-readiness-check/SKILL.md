@@ -114,6 +114,13 @@ Mark each: **Addressed** / **Partial** / **Missing**.
 For each epic, verify it references at least one FR or PRD section.
 Flag orphan epics (no traceable requirement).
 
+#### 3c-bis. Clarification Questions (CQ)
+The script counts Open / Provisional CQs (`cq-log.md`) and stories whose
+`## Clarifications (CQ)` still lists an Open item. Open CQ on a story = blocker
+→ route to `bmad-cq`. Provisional CQs pass, but list any whose review trigger
+falls before the first release, and any Provisional + High reversal cost
+without an isolation note in the story Dev Notes, as concerns.
+
 #### 3d. Architecture Quality Spot-Checks
 Verify the architecture document contains:
 - [ ] Architectural pattern stated and justified
@@ -138,6 +145,7 @@ as PASS / CONCERNS / FAIL):
 | Architecture quality checks | ≥ 80 % | 70–79 % | < 70 % |
 | Blocker issues (critical gaps) | 0 | have mitigation | unmitigated |
 | Epic traceability (if applicable) | all linked | ≥ 80 % linked | < 80 % |
+| Clarification questions (`cq-log.md`) | 0 Open | Open CQs not yet on a story | Open CQ listed on a story |
 
 **Overall verdict rule:**
 - **PASS** — all criteria at PASS threshold, no blockers.

@@ -81,5 +81,13 @@ Determine intent from the request; if ambiguous, ask. Use `TodoWrite` to track m
 
 The PRD feeds the **architecture** skill (system design) and the **sprint/story** skills (which compile ready-for-dev story files). State the recommended next step when done. The PRD is the last word on *what*; implementation is owned by external dev tools.
 
+## Open questions → CQ
+
+Ambiguous, missing or contradictory requirement — or two+ materially different options
+(behavior, data, security, cost)? Do **not** guess and do not write "TBD": raise a CQ with
+`bmad-cq` (options, reversal cost, recommendation) and let the user decide, Provisional or
+Confirmed. Cite the decision as `[Source: cq-log.md#CQ-NNN (provisional)]`. Small, easily
+reversible details with no behavioral impact may be decided inline and labelled `[Inference]`.
+
 > ---
 > Part of the **BMAD Planning & Orchestrator** plugin — a Claude Code harness for the **BMAD Method** by the **BMAD Code Organization** (https://github.com/bmad-code-org/BMAD-METHOD). Implements the spirit of `bmad-prd`. All methodology credit belongs to the BMAD Code Organization.

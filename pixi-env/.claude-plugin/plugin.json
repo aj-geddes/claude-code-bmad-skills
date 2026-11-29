@@ -1,0 +1,21 @@
+{
+  "name": "pixi-env",
+  "displayName": "pixi Environment Guard",
+  "version": "0.2.0",
+  "description": "Keep every project runtime (python, node, ...) and tool inside pixi: session context with pixi tasks, a skill for bootstrapping/migrating to pixi.toml, and a PreToolUse guard that blocks pip/uv/poetry/npm -g/nvm/pyenv and bare runtimes outside `pixi run`.",
+  "author": {
+    "name": "Nguyen Xuan Thu",
+    "url": "https://github.com/odoowallet"
+  },
+  "repository": "https://github.com/odoowallet/claude-code-bmad-skills",
+  "license": "MIT",
+  "keywords": [
+    "pixi",
+    "conda-forge",
+    "python",
+    "node",
+    "environment",
+    "reproducible"
+  ],
+  "hooks": "./hooks/hooks.json"
+}

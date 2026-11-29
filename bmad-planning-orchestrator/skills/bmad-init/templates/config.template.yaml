@@ -18,6 +18,12 @@ paths:
   stories_folder: "{{OUTPUT_FOLDER}}/stories"
   decision_log: "{{OUTPUT_FOLDER}}/decision-log.md"
   project_context: "{{OUTPUT_FOLDER}}/project-context.md"
+  cq_log: "{{OUTPUT_FOLDER}}/cq-log.md"
+
+# Clarification questions (bmad-cq). No Lead/BA: the user decides, often provisionally.
+cq:
+  decider: "user"        # name recorded in "Decided by" / decision-log "Made by"
+  gate_mode: "story"     # bmad-cq-gate companion: story (block Open CQs of the active story) | strict (any Open CQ)
 
 languages:
   communication: "English"

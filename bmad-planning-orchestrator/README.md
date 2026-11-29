@@ -108,7 +108,7 @@ you which skill to run next.
 
 ---
 
-## Skill catalog (20 skills)
+## Skill catalog (21 skills)
 
 **Orchestration spine**
 - `bmad-help` — “what do I run next?” router; skips optional phases
@@ -139,11 +139,17 @@ you which skill to run next.
 **Cross-phase & meta**
 - `bmad-correct-course` — mid-stream scope change → re-plan (never re-code)
 - `bmad-investigate` — forensic, evidence-graded triage → a story to hand off
+- `bmad-cq` — clarification questions with **provisional** decisions (no Lead/BA needed): Raise / Decide / Review / Reverse; Open CQs block `ready-for-dev`
 - `bmad-document-project` — brownfield current-state docs (read-only)
 - `bmad-builder` — scaffold/validate custom **planning** skills
 
 Plus **planning subagents** (`story-author`, `epic-scoper`, `readiness-auditor`)
 for fan-out, and hooks that nudge you to the next step.
+
+**Companion plugins in the same marketplace** (dev-time, installed separately):
+- `bmad-cq-gate` — before coding a story, Claude must have you decide its Open CQs; code edits
+  are blocked until then (planning files stay editable).
+- `pixi-env` — keeps every runtime and tool inside pixi (guards pip/uv/poetry/npm -g/bare runtimes).
 
 ---
 

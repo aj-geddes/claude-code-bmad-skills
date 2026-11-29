@@ -129,18 +129,18 @@ echo -e "${BLUE}3. Cross-Reference Counts${NC}"
 echo "-------------------------"
 
 # Count FR labels in requirements doc
-FR_COUNT=$(grep -oiE 'FR-[0-9]+' "$REQ_DOC" 2>/dev/null | sort -u | wc -l | tr -d ' ')
+FR_COUNT=$({ grep -oiE 'FR-[0-9]+' "$REQ_DOC" 2>/dev/null || true; } | sort -u | wc -l | tr -d ' ')
 # Count FR references in architecture
-ARCH_FR_REFS=$(grep -oiE 'FR-[0-9]+' "$ARCH_FILE" 2>/dev/null | sort -u | wc -l | tr -d ' ')
+ARCH_FR_REFS=$({ grep -oiE 'FR-[0-9]+' "$ARCH_FILE" 2>/dev/null || true; } | sort -u | wc -l | tr -d ' ')
 
 # Count NFR labels in requirements doc
-NFR_COUNT=$(grep -oiE 'NFR-[0-9]+' "$REQ_DOC" 2>/dev/null | sort -u | wc -l | tr -d ' ')
+NFR_COUNT=$({ grep -oiE 'NFR-[0-9]+' "$REQ_DOC" 2>/dev/null || true; } | sort -u | wc -l | tr -d ' ')
 # Count NFR references in architecture
-ARCH_NFR_REFS=$(grep -oiE 'NFR-[0-9]+' "$ARCH_FILE" 2>/dev/null | sort -u | wc -l | tr -d ' ')
+ARCH_NFR_REFS=$({ grep -oiE 'NFR-[0-9]+' "$ARCH_FILE" 2>/dev/null || true; } | sort -u | wc -l | tr -d ' ')
 
 # If no labelled FRs, estimate requirement count by bullet-point proxy
 if [ "$FR_COUNT" -eq 0 ]; then
-    FR_COUNT=$(grep -cE '^\s*[-*] |^#+.*[Rr]equirement' "$REQ_DOC" 2>/dev/null || echo 0)
+    FR_COUNT=$({ grep -cE '^\s*[-*] |^#+.*[Rr]equirement' "$REQ_DOC" 2>/dev/null || true; })
     ARCH_FR_REFS="(unlabelled — manual review needed)"
     UNLABELLED_FR=true
 else
@@ -167,7 +167,7 @@ else
 fi
 
 if [ -n "$EPICS_FILE" ]; then
-    EPIC_COUNT=$(grep -cE '^##? Epic|^##? [0-9]+\.' "$EPICS_FILE" 2>/dev/null || echo 0)
+    EPIC_COUNT=$({ grep -cE '^##? Epic|^##? [0-9]+\.' "$EPICS_FILE" 2>/dev/null || true; })
     echo "  Epics in epics doc : $EPIC_COUNT"
 fi
 echo ""
@@ -221,6 +221,30 @@ if [ "$NFR_COUNT" -gt 0 ]; then
     NFR_COVERAGE=$((ARCH_NFR_REFS * 100 / NFR_COUNT))
 fi
 
+# ── Clarification questions (bmad-cq) ─────────────────────────────────────────
+# Open CQ listed on a story = blocker (story cannot be ready-for-dev).
+# Other Open CQs = concern. Provisional CQs never block.
+CQ_OPEN=0; CQ_PROV=0; CQ_BLOCKED=0; CQ_BLOCKED_IDS=""
+CQ_LOG="$OUTPUT_DIR/cq-log.md"
+CQ_COUNT_SH="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../bmad-cq/scripts" 2>/dev/null && pwd)/cq-count.sh"
+if [ -f "$CQ_LOG" ] && [ -f "$CQ_COUNT_SH" ]; then
+    CQ_OPEN=$(sh "$CQ_COUNT_SH" "$CQ_LOG" | sed -n 's/^OPEN=//p')
+    CQ_PROV=$(sh "$CQ_COUNT_SH" "$CQ_LOG" | sed -n 's/^PROVISIONAL=//p')
+    CQ_OPEN=${CQ_OPEN:-0}; CQ_PROV=${CQ_PROV:-0}
+fi
+if [ -n "${STORIES_DIR:-}" ] && [ -d "$STORIES_DIR" ]; then
+    for sf in "$STORIES_DIR"/*.md; do
+        [ -f "$sf" ] || continue
+        if grep -qE '^[[:space:]]*- \[ \] *CQ-[0-9]+' "$sf"; then
+            CQ_BLOCKED=$((CQ_BLOCKED + 1))
+            CQ_BLOCKED_IDS="${CQ_BLOCKED_IDS}${CQ_BLOCKED_IDS:+, }$(basename "$sf" | grep -oE '^[0-9]+\.[0-9]+' || basename "$sf")"
+        fi
+    done
+fi
+echo -e "${BLUE}Clarification questions (CQ):${NC}"
+echo "  Open: $CQ_OPEN   Provisional: $CQ_PROV   Stories blocked by Open CQs: $CQ_BLOCKED"
+echo ""
+
 # ── Verdict logic ──────────────────────────────────────────────────────────────
 # PASS   : FR≥90, NFR≥90 (or unlabelled), quality≥80, no blockers
 # CONCERNS: at least one criterion in 80-89 range or quality 70-79
@@ -256,6 +280,14 @@ if [ "$ARCH_SCORE" -lt 70 ]; then
     VERDICT="FAIL"
 elif [ "$ARCH_SCORE" -lt 80 ]; then
     CONCERNS_LIST+=("Architecture quality score ${ARCH_SCORE}% is below the 80% target")
+    [ "$VERDICT" = "PASS" ] && VERDICT="CONCERNS"
+fi
+
+if [ "$CQ_BLOCKED" -gt 0 ]; then
+    FAIL_LIST+=("$CQ_BLOCKED story(ies) list Open CQs ($CQ_BLOCKED_IDS) — decide them with the user via bmad-cq (Provisional is fine)")
+    VERDICT="FAIL"
+elif [ "$CQ_OPEN" -gt 0 ]; then
+    CONCERNS_LIST+=("$CQ_OPEN Open CQ(s) in cq-log.md — decide them via bmad-cq before compiling the affected stories")
     [ "$VERDICT" = "PASS" ] && VERDICT="CONCERNS"
 fi
 
@@ -304,7 +336,7 @@ if [ "$VERDICT" = "PASS" ]; then
 fi
 
 # Print machine-readable summary line for the skill to parse
-echo "SUMMARY: verdict=$VERDICT fr_coverage=${FR_COVERAGE}pct nfr_coverage=${NFR_COVERAGE}pct arch_quality=${ARCH_SCORE}pct"
+echo "SUMMARY: verdict=$VERDICT fr_coverage=${FR_COVERAGE}pct nfr_coverage=${NFR_COVERAGE}pct arch_quality=${ARCH_SCORE}pct cq_open=${CQ_OPEN} cq_provisional=${CQ_PROV} cq_blocked_stories=${CQ_BLOCKED}"
 echo "ARTIFACTS: req=$REQ_DOC arch=$ARCH_FILE epics=${EPICS_FILE:-none} stories_dir=${STORIES_DIR:-none} story_count=$STORY_COUNT"
 echo ""
 

@@ -4,6 +4,32 @@ All notable changes to the **BMAD Planning & Orchestrator** plugin are recorded
 here. The plugin tracks the **BMAD Method v6.x** by the BMAD Code Organization;
 each release notes the upstream line it follows.
 
+## [0.6.0] — 2026-11-29
+
+Tracks upstream **BMAD Method v6.x**.
+
+### Added
+- **`bmad-cq`** — cross-phase clarification questions with Provisional decisions
+  (Raise / Decide / Review / Reverse / Status), `cq-log.md` template and
+  `cq-count.sh` helper.
+- `bmad-init` seeds `cq-log.md`; `config.yaml` gains `paths.cq_log` and
+  `cq.decider` / `cq.gate_mode`.
+- Story template gains `## Clarifications (CQ)`; `story-author` reports Open CQs.
+- `bmad-help` routes to `bmad-cq` when a story lists an Open CQ
+  (`detect-state.sh` emits `CQ_OPEN`, `CQ_PROVISIONAL`, `CQ_BLOCKED_COUNT`, `CQ_BLOCKED_IDS`).
+- `bmad-readiness-check` counts CQs: Open CQ on a story = FAIL, other Open = CONCERNS.
+- SessionStart hook prints a one-line CQ summary.
+- PRD / tech-spec / architecture / UX / epics-and-stories / correct-course raise
+  CQs instead of guessing or writing "TBD".
+- Marketplace now also lists the dev-time companions **`bmad-cq-gate`** and **`pixi-env`**.
+
+### Fixed
+- `detect-state.sh` never recognised the template's `**Status:**` line, and read
+  the lifecycle comment as the status — story counts / ready-for-dev routing were wrong.
+- `readiness-check.sh` exited silently (no verdict) when the requirements doc had no
+  `FR-NNN` labels (`set -o pipefail` + empty `grep`).
+- SessionStart hook now reads `config.yaml` written by `bmad-init` (custom output folder).
+
 ## [0.5.0] — 2026-06-19
 
 Initial public preview of the Claude Code **plugin** (pre-1.0). Tracks upstream

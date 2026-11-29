@@ -36,6 +36,7 @@ This file maps every skill in the BMAD Planning & Orchestrator plugin to its ups
 | `bmad-handoff` | `bmad-handoff` | Phase 4: Implementation handoff | Emits `handoff-manifest.json` for dev-tool-agnostic consumption; the final plugin artifact |
 | `bmad-correct-course` | `bmad-correct-course` | Cross-phase correction | Mid-stream scope / architecture change handler; minimum-blast-radius re-shard; routes to epics-and-stories, sprint-planning, or parallel-plan as needed |
 | `bmad-investigate` | `bmad-investigate` | Cross-phase triage | Forensic bug triage; graded evidence (A/B/C); hypothesis ranking; produces investigation case file + optional fix story |
+| `bmad-cq` | *(extension — no direct upstream skill)* | Cross-phase decision desk | Clarification questions with **Provisional** decisions for teams with no Lead/BA; extends upstream's decision log + `bmad-correct-course` (Raise / Decide / Review / Reverse / Status) |
 | `bmad-builder` | `bmad-bmb-builder` | Meta / tooling | Scaffolds and validates new planning/orchestration skills for this plugin; enforces scope law |
 
 ---
@@ -61,7 +62,7 @@ Phase 4: Implementation handoff (required)
 
 Cross-phase (any point):
   bmad-init, bmad-help, bmad-correct-course,
-  bmad-investigate, bmad-builder
+  bmad-investigate, bmad-cq, bmad-builder
 ```
 
 ---

@@ -97,11 +97,16 @@ Evaluate in order; recommend the first unmet step for the active track.
    sections / handoff).
 6. No `epics.md` (BMad/Enterprise) → `bmad-epics-and-stories` (epic breakdown).
 7. No story files under `stories/` → `bmad-epics-and-stories` (create ready-for-dev stories).
-8. Stories exist but some are still `backlog`/not `ready-for-dev` → `bmad-epics-and-stories`
+8. A story lists an **Open CQ** in `## Clarifications (CQ)` → `bmad-cq` (Decide). It cannot
+   reach `ready-for-dev` until the user decides (Provisional is enough).
+9. Stories exist but some are still `backlog`/not `ready-for-dev` → `bmad-epics-and-stories`
    (finish compiling story context objects); then `bmad-sprint-planning` to sequence waves.
-9. All required artifacts present and stories are `ready-for-dev` → **handoff
+10. All required artifacts present and stories are `ready-for-dev` → **handoff
    complete.** Recommend handing the stories to the external dev tool. Nothing left to
    plan.
+
+Whenever `cq-log.md` has Provisional CQs whose review trigger has been reached (end of an
+epic, before a release, …), mention `bmad-cq` **Review** alongside the recommendation.
 
 **Skipping rules:** Analysis is always optional — never block on it. UX is recommended
 only when the project has a UI. Architecture is skipped for Quick Flow.

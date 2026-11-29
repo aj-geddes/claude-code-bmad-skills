@@ -4,8 +4,8 @@
     "name": "AJ Geddes",
     "url": "https://github.com/aj-geddes"
   },
-  "description": "A community marketplace hosting the BMAD Planning & Orchestrator — a Claude Code harness for the BMAD Method by the BMAD Code Organization, focused on planning, roadmapping, and conflict-free parallel orchestration.",
-  "version": "0.5.0",
+  "description": "A community marketplace hosting the BMAD Planning & Orchestrator — a Claude Code harness for the BMAD Method by the BMAD Code Organization, focused on planning, roadmapping, and conflict-free parallel orchestration. Also hosts two companions: bmad-cq-gate (decide CQs before coding) and pixi-env (pixi-only environments).",
+  "version": "0.6.0",
   "plugins": [
     {
       "name": "bmad-planning-orchestrator",
@@ -25,6 +25,35 @@
         "agile",
         "parallel-workstreams",
         "context-engineering"
+      ],
+      "version": "0.6.0"
+    },
+    {
+      "name": "bmad-cq-gate",
+      "source": "./bmad-cq-gate",
+      "version": "0.2.0",
+      "description": "Dev-time companion to bmad-planning-orchestrator: before coding a story, Claude must have the user decide its Open CQs (provisional or confirmed). Injects context on dev prompts and blocks code edits until they are decided.",
+      "category": "workflow",
+      "keywords": [
+        "bmad",
+        "cq",
+        "decision",
+        "gate",
+        "provisional"
+      ]
+    },
+    {
+      "name": "pixi-env",
+      "source": "./pixi-env",
+      "version": "0.2.0",
+      "description": "Keep every project runtime (python, node, ...) inside pixi: session context with pixi tasks, a bootstrap/migrate skill, and a PreToolUse guard against pip/uv/poetry/npm -g/nvm/pyenv and bare runtimes outside `pixi run`.",
+      "category": "development",
+      "keywords": [
+        "pixi",
+        "conda-forge",
+        "python",
+        "node",
+        "environment"
       ]
     }
   ]

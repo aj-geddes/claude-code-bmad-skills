@@ -32,6 +32,10 @@ HAS_STORIES="$(get HAS_STORIES)"
 STORY_COUNT="$(get STORY_COUNT)"
 READY_COUNT="$(get READY_COUNT)"
 BEYOND_COUNT="$(get BEYOND_COUNT)"
+CQ_OPEN="$(get CQ_OPEN)"
+CQ_PROVISIONAL="$(get CQ_PROVISIONAL)"
+CQ_BLOCKED_COUNT="$(get CQ_BLOCKED_COUNT)"
+CQ_BLOCKED_IDS="$(get CQ_BLOCKED_IDS)"
 
 # Track flags
 needs_arch=0; needs_epics=0; needs_prd=0
@@ -76,6 +80,10 @@ elif [ "${HAS_STORIES:-0}" != "1" ]; then
   SKILL="bmad-epics-and-stories"
   WHY="No story files yet. Compile ready-for-dev story context objects."
   NOTE="Story files: {epic}.{story}.{slug}.story.md. Size each 'small enough for one agent session' (~2-8h); split if larger."
+elif [ "${CQ_BLOCKED_COUNT:-0}" -gt 0 ]; then
+  SKILL="bmad-cq"
+  WHY="${CQ_BLOCKED_COUNT} story(ies) (${CQ_BLOCKED_IDS}) list Open CQs and cannot become ready-for-dev. Decide them with the user (Provisional or Confirmed) first."
+  NOTE="Only the user decides a CQ. Provisional is fine: it unblocks the story; record the assumption and a review trigger."
 elif [ "${STORY_COUNT:-0}" -gt 0 ] && [ "${READY_COUNT:-0}" -lt "${STORY_COUNT:-0}" ]; then
   remaining=$(( ${STORY_COUNT:-0} - ${READY_COUNT:-0} ))
   SKILL="bmad-epics-and-stories"
@@ -106,5 +114,10 @@ else
   echo -e "UX applies only when the project has a UI.${NC}"
 fi
 echo ""
+
+if [ "${CQ_OPEN:-0}" -gt 0 ] || [ "${CQ_PROVISIONAL:-0}" -gt 0 ]; then
+  echo -e "${GRAY}CQs: ${CQ_OPEN:-0} Open, ${CQ_PROVISIONAL:-0} Provisional — bmad-cq (Status / Review) keeps them honest.${NC}"
+  echo ""
+fi
 
 echo "NEXT_SKILL=${SKILL}"

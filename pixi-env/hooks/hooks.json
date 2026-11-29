@@ -1,0 +1,20 @@
+{
+  "description": "pixi-env — inject pixi context at session start; block global installs and bare runtimes outside pixi.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/session-start.sh\"", "timeout": 5 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/pixi-guard.sh\"", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}
