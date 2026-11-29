@@ -19,6 +19,11 @@ paths:
 languages:
   communication: "English"     # how Claude talks to the user
   document_output: "English"   # language of generated artifacts
+brownfield:                    # existing projects only; see resources/brownfield-guide.md
+  enabled: false
+  legacy_code: []
+  legacy_docs: []
+  new_code: []
 ```
 
 Other planning skills read `paths.output_folder` and `project.track` from this file.
@@ -88,7 +93,12 @@ which skill/workflow made it. The first entry is always the track choice from in
 ## Idempotency contract (`init-project.sh`)
 
 - Creates `output_folder/` and `output_folder/stories/` if absent.
-- Always (re)writes `config.yaml` from current args.
+- Creates `config.yaml` once. A re-run updates only `project.name` and `project.track`;
+  every other setting is kept. Keys added by newer plugin versions are not back-filled.
+- Stops with exit 3, writing nothing, when the output folder holds files and is not a
+  BMAD workspace. A `project-documentation.md` from `bmad-document-project` is allowed.
+  `--adopt` overrides this after the user confirms, but never overwrites a `config.yaml`
+  that BMAD did not create.
 - Seeds `decision-log.md` and `project-context.md` from templates **only if they do
   not already exist** (or exist but are empty). Never clobbers populated files.
 - `--validate` checks structure and required config fields without mutating anything.

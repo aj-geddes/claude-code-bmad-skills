@@ -3,9 +3,11 @@
 # Idempotently scaffolds the planning workspace:
 #   <output>/                     (folder)
 #   <output>/stories/             (folder)
-#   <output>/config.yaml          (always rewritten from current args)
+#   <output>/config.yaml          (created once; re-run updates name/track only)
 #   <output>/decision-log.md      (seeded from template ONLY if missing/empty)
 #   <output>/project-context.md   (seeded from template ONLY if missing/empty)
+#
+# Stops (exit 3) before writing if the output folder holds non-BMAD files.
 #
 # PLANNING ONLY. Creates folders + seed docs. Never writes app code, runs tests,
 # lints, or builds. No numbered levels. No story points / velocity / burndown.
@@ -22,6 +24,7 @@ PROJECT_NAME=""
 PROJECT_TRACK=""
 OUTPUT_FOLDER="bmad-output"
 VALIDATE_ONLY=false
+ADOPT=false
 
 while [[ $# -gt 0 ]]; do
   case $1 in
@@ -29,6 +32,7 @@ while [[ $# -gt 0 ]]; do
     --track)  PROJECT_TRACK="$2"; shift 2 ;;
     --output) OUTPUT_FOLDER="$2"; shift 2 ;;
     --validate) VALIDATE_ONLY=true; shift ;;
+    --adopt)  ADOPT=true; shift ;;
     -h|--help)
       echo "Usage: $0 --name <name> --track <quick-flow|bmad-method|enterprise> [--output <folder>]"
       echo "       $0 --validate [--output <folder>]"
@@ -36,6 +40,7 @@ while [[ $# -gt 0 ]]; do
       echo "  --name      Project name (required for init)"
       echo "  --track     quick-flow | bmad-method | enterprise (required for init)"
       echo "  --output    Output folder (default: bmad-output)"
+      echo "  --adopt     Use a non-empty folder as the workspace (only after the user confirms)"
       echo "  --validate  Check an existing workspace without mutating it"
       exit 0 ;;
     *) echo -e "${RED}Unknown option: $1${NC}"; exit 1 ;;
@@ -88,6 +93,13 @@ if [ -z "$PROJECT_NAME" ] || [ -z "$PROJECT_TRACK" ]; then
   exit 1
 fi
 
+case "$PROJECT_NAME" in
+  *'"'*|*'\'*|*'|'*|*'&'*|*'
+'*)
+    echo -e "${RED}Error: project name must not contain \" \\ | & or a line break.${NC}"
+    exit 1 ;;
+esac
+
 case "$PROJECT_TRACK" in
   quick-flow|bmad-method|enterprise) ;;
   *)
@@ -95,6 +107,54 @@ case "$PROJECT_TRACK" in
     echo "Valid tracks: quick-flow | bmad-method | enterprise"
     exit 1 ;;
 esac
+
+# --- Overwrite guard (runs before anything is written) -----------------------
+# A BMAD workspace is a folder whose config.yaml declares bmad_version. Any other
+# non-empty folder may be the project's own documentation: stop and ask.
+IS_WORKSPACE=false
+if [ -f "$CONFIG_FILE" ]; then
+  if grep -q '^bmad_version:' "$CONFIG_FILE"; then
+    IS_WORKSPACE=true
+  else
+    echo -e "${RED}STOP: ${CONFIG_FILE} exists and was not created by BMAD. Nothing was written.${NC}"
+    echo "Choose another output folder with --output. --adopt does not override this."
+    exit 3
+  fi
+elif [ -e "$OUTPUT_FOLDER" ] && [ ! -d "$OUTPUT_FOLDER" ]; then
+  echo -e "${RED}STOP: ${OUTPUT_FOLDER} exists and is not a folder.${NC}"
+  exit 3
+fi
+
+if [ "$IS_WORKSPACE" = false ] && [ "$ADOPT" = false ] && [ -d "$OUTPUT_FOLDER" ]; then
+  FOREIGN=""
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    case "$f" in */.gitkeep|*/.DS_Store) continue ;; esac
+    # bmad-document-project runs before init in an existing project
+    if [ "$f" = "${OUTPUT_FOLDER%/}/project-documentation.md" ] && grep -q 'bmad-document-project' "$f"; then
+      continue
+    fi
+    # Analysis-phase skills (brief, brainstorm, research) may run before init
+    if [ "$(dirname "$f")" = "${OUTPUT_FOLDER%/}" ]; then
+      case "$(basename "$f")" in
+        product-brief*.md|competitive-snapshot.md|persona-notes.md|\
+        brainstorming-report.md|brainstorm-*.md|swot-draft.md|research-report.md|\
+        decision-log.md|project-context.md|cq-log.md) continue ;;
+      esac
+    fi
+    FOREIGN="${FOREIGN}  ${f}
+"
+  done <<EOF
+$(find "${OUTPUT_FOLDER%/}" ! -type d)
+EOF
+  if [ -n "$FOREIGN" ]; then
+    echo -e "${RED}STOP: ${OUTPUT_FOLDER}/ already holds files and is not a BMAD workspace. Nothing was written.${NC}"
+    printf '%s' "$FOREIGN" | head -20
+    echo "If this is existing project documentation, use another folder with --output."
+    echo "Only after the user confirms these files may be used by BMAD, re-run with --adopt."
+    exit 3
+  fi
+fi
 
 TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 TIMESTAMP_DATE=$(date -u +"%Y-%m-%d")
@@ -119,8 +179,23 @@ render() {
       "$1"
 }
 
-# config.yaml — always (re)written from current args
-if [ -f "${TEMPLATE_DIR}/config.template.yaml" ]; then
+# config.yaml — created once. On re-run only project.name and project.track change,
+# so hand-edited settings (brownfield:, languages:, cq:) survive.
+update_config() {
+  local tmp="${CONFIG_FILE}.tmp"
+  NEW_NAME="$PROJECT_NAME" NEW_TRACK="$PROJECT_TRACK" awk '
+    { eol = (sub(/\r$/, "") ? "\r" : "") }
+    /^[^ \t#]/ { inside = ($0 ~ /^project:/) }
+    inside && /^[ \t]+name:/  { match($0, /^[ \t]+/); $0 = substr($0, 1, RLENGTH) "name: \"" ENVIRON["NEW_NAME"] "\"" }
+    inside && /^[ \t]+track:/ { match($0, /^[ \t]+/); $0 = substr($0, 1, RLENGTH) "track: \"" ENVIRON["NEW_TRACK"] "\"" }
+    { print $0 eol }
+  ' "$CONFIG_FILE" > "$tmp" && cat "$tmp" > "$CONFIG_FILE"
+  rm -f "$tmp"
+}
+
+if [ "$IS_WORKSPACE" = true ]; then
+  update_config
+elif [ -f "${TEMPLATE_DIR}/config.template.yaml" ]; then
   render "${TEMPLATE_DIR}/config.template.yaml" > "$CONFIG_FILE"
 else
   cat > "$CONFIG_FILE" <<EOF
@@ -145,7 +220,11 @@ delivery:
   metric: "count-based"
 EOF
 fi
-echo -e "${GREEN}\xe2\x9c\x93${NC} wrote: ${CONFIG_FILE}"
+if [ "$IS_WORKSPACE" = true ]; then
+  echo -e "${GREEN}\xe2\x9c\x93${NC} kept existing: ${CONFIG_FILE} (only project name/track updated)"
+else
+  echo -e "${GREEN}\xe2\x9c\x93${NC} wrote: ${CONFIG_FILE}"
+fi
 
 # decision-log.md — seed ONLY if missing or empty (never clobber)
 seed_if_empty() {

@@ -162,5 +162,16 @@ Ambiguous, missing or contradictory requirement — or two+ materially different
 Confirmed. Cite the decision as `[Source: cq-log.md#CQ-NNN (provisional)]`. Small, easily
 reversible details with no behavioral impact may be decided inline and labelled `[Inference]`.
 
+## Existing projects (brownfield)
+
+If `brownfield.enabled` is `true` in `config.yaml`, read and follow
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md` before writing. It overrides this
+skill's file names, layout, and templates for legacy work.
+
+Epics and story files are for new work; legacy-only tasks follow the existing convention.
+Fill `## Legacy Touchpoints`, and before marking any story `ready-for-dev` run
+`sh "${CLAUDE_PLUGIN_ROOT}/scripts/brownfield-check.sh" <output-folder>`. A story with a
+violation stays `backlog`.
+
 > ---
 > Part of the **BMAD Planning & Orchestrator** plugin — a Claude Code harness for the **BMAD Method** by the **BMAD Code Organization** (https://github.com/bmad-code-org/BMAD-METHOD). Implements the spirit of `bmad-create-epics-and-stories`. All methodology credit belongs to the BMAD Code Organization.

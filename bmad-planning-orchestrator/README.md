@@ -143,7 +143,7 @@ you which skill to run next.
 - `bmad-correct-course` — mid-stream scope change → re-plan (never re-code)
 - `bmad-investigate` — forensic, evidence-graded triage → a story to hand off
 - `bmad-cq` — clarification questions with **provisional** decisions (no Lead/BA needed): Raise / Decide / Review / Reverse; Open CQs block `ready-for-dev`
-- `bmad-document-project` — brownfield current-state docs (read-only)
+- `bmad-document-project` — brownfield current-state docs, including the existing spec / plan / task conventions (read-only)
 - `bmad-builder` — scaffold/validate custom **planning** skills
 
 Plus **planning subagents** (`story-author`, `epic-scoper`, `readiness-auditor`)
@@ -153,6 +153,37 @@ for fan-out, and hooks that nudge you to the next step.
 - `bmad-cq-gate` — before coding a story, Claude must have you decide its Open CQs; code edits
   are blocked until then (planning files stay editable).
 - `pixi-env` — keeps every runtime and tool inside pixi (guards pip/uv/poetry/npm -g/bare runtimes).
+
+---
+
+## Existing projects
+
+New work is planned the BMAD way. What already exists keeps its architecture, layout,
+and its own spec / plan / task conventions.
+
+1. Commit, so any change can be reverted.
+2. Run `bmad-document-project`. It records the existing conventions and proposes zones.
+3. Run `bmad-init` with an output folder that holds no existing documents. It stops if
+   the folder has files BMAD did not create.
+4. Confirm the zones. They go in `config.yaml`:
+
+   ```yaml
+   brownfield:
+     enabled: true
+     legacy_code: ["src/**"]
+     legacy_docs: ["specs/**", "plans/**", "tasks/**"]
+     new_code: ["src/modules/billing-v2/**"]
+   ```
+
+Planning skills then follow [`resources/brownfield-guide.md`](resources/brownfield-guide.md).
+A story may change a legacy path only through a **Legacy Touchpoint** backed by a CQ you
+decided; `scripts/brownfield-check.sh` verifies this, and `bmad-readiness-check` fails
+on a violation.
+
+**Limits:** the script checks the scope stories declare, and a path in no zone is not
+flagged. The other rules are instructions to the model. Nothing here restricts what a
+dev tool edits, so review diffs. Work recorded in the existing convention is not tracked
+by sprint planning, parallel planning, or handoff.
 
 ---
 

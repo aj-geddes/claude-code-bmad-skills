@@ -205,6 +205,28 @@ _Categories: auth provider, payment, email/SMS, monitoring, analytics, CDN, sear
 
 ---
 
+## Existing Artifact Conventions
+
+_How this project already writes specs, plans, and tasks. Binding for work on the legacy
+zone (see the plugin's brownfield guide). Write "None found" if there are none._
+
+| Kind | Location | File name and numbering | Headings, in order | Status markers | Examples read |
+|------|----------|-------------------------|--------------------|----------------|---------------|
+| {{ARTIFACT_KIND}} | {{ARTIFACT_LOCATION}} | {{ARTIFACT_NAMING}} | {{ARTIFACT_HEADINGS}} | {{ARTIFACT_STATUS}} | {{ARTIFACT_EXAMPLES}} |
+
+- **Tool or process:** {{ARTIFACT_TOOL}}
+- **Links between kinds:** {{ARTIFACT_LINKS}}
+- **Language:** {{ARTIFACT_LANGUAGE}}
+- **Unconfirmed or conflicting:** {{ARTIFACT_CONFLICTS}}
+
+### Proposed Zones (user confirms)
+
+- **Legacy code:** {{LEGACY_CODE}}
+- **Legacy documents:** {{LEGACY_DOCS}}
+- **New code:** {{NEW_CODE}}
+
+---
+
 ## 7. Planning Notes
 
 _Observations from the scan that are relevant to planning but require a decision.

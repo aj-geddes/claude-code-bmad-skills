@@ -81,7 +81,26 @@ call. A heuristic may suggest a default — **the user always confirms**.
 
    The script is **idempotent**: it creates missing folders and seeds any missing
    template files, but never overwrites `decision-log.md` or `project-context.md`
-   if they already contain content. It always (re)writes `config.yaml`.
+   if they already contain content. An existing `config.yaml` is kept; only the
+   project name and track are updated.
+
+   **Exit 3** means the output folder holds files BMAD did not create. Nothing was
+   written. Show the user the list and ask: another folder (`--output`), or reuse this
+   one (`--adopt`). Never add `--adopt` on your own.
+
+   **Existing project** (code or its own specs/plans already present): follow
+   `${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md`.
+   - Run `bmad-document-project` first, so the existing conventions are on record.
+   - Keep the output folder `bmad-document-project` wrote to (it must not be a folder
+     of existing documents). If the user picks another one, move
+     `project-documentation.md` into it. Suggest the user commit first, so any change
+     can be reverted.
+   - Confirm the legacy and new zones with the user, then write them to `brownfield:`
+     in `config.yaml` (`enabled: true`) and to "Existing Project Constraints" in
+     `project-context.md`.
+   - Offer to add this line to the project's `CLAUDE.md` (add it only on a yes, using
+     the real output folder): "Before planning or editing code, read and follow
+     'Existing Project Constraints' in bmad-output/project-context.md."
 
 5. **Open the constitution.** Walk the user through filling the first sections of
    `project-context.md` (project goal, primary users, constraints, non-goals). This

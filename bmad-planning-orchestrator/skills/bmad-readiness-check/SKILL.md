@@ -131,6 +131,17 @@ Verify the architecture document contains:
 - [ ] Trade-offs documented
 - [ ] Assumptions and constraints listed
 
+#### 3e. Existing-project protection (when `brownfield.enabled`)
+The script runs `brownfield-check.sh`; a violation or config error = FAIL. It reads
+story scope only, so also read the architecture, epics, and stories against
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md`. Any of these = **FAIL**,
+whatever the other scores:
+- Legacy files or folders moved, renamed, merged, or restructured.
+- Legacy documents converted or rewritten into BMAD shape.
+- A legacy refactor, restructure, or stack change the user did not ask for.
+- A shared surface changed (DB schema, API contract, event, config, dependency
+  version) with no decided CQ.
+
 ---
 
 ### Step 4 — Compute Verdict
@@ -146,6 +157,7 @@ as PASS / CONCERNS / FAIL):
 | Blocker issues (critical gaps) | 0 | have mitigation | unmitigated |
 | Epic traceability (if applicable) | all linked | ≥ 80 % linked | < 80 % |
 | Clarification questions (`cq-log.md`) | 0 Open | Open CQs not yet on a story | Open CQ listed on a story |
+| Existing-project protection (brownfield) | no violation, or disabled | — | any violation (3e) |
 
 **Overall verdict rule:**
 - **PASS** — all criteria at PASS threshold, no blockers.

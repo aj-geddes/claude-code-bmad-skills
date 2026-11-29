@@ -55,6 +55,11 @@ Also read any existing completed story files (`status: done`) in the stories fol
 scan their Dev Agent Record and Learnings sections for patterns, gotchas, and naming
 conventions to carry forward.
 
+If `config.yaml` has `brownfield.enabled: true`, also read
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md`. Every legacy-zone path in Owned
+Scope goes under `## Legacy Touchpoints` with a decided CQ that names it. No such CQ:
+keep the story `backlog` and report it. Never raise or decide the CQ yourself.
+
 ## Step 2 — Derive story content from sources
 
 Work directly from the source documents. For every claim you write in Dev Notes:

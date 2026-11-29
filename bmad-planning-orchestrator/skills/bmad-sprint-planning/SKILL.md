@@ -202,6 +202,14 @@ Fields: `epics[]`, `stories[]` (with `id`, `title`, `status`, `dependencies`, `p
 5. **Handoff clearly** — conclude every Create/Update with the list of `ready-for-dev` stories and their `owned_scope`
 6. **Decision log** — append sequencing decisions to `bmad-output/decision-log.md`
 
+## Existing projects (brownfield)
+
+If `brownfield.enabled` is `true` in `config.yaml`, read and follow
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md` before writing. It overrides this
+skill's file names, layout, and templates for legacy work.
+
+Only BMAD stories are sequenced. Say that legacy-format tasks are not tracked here.
+
 ---
 
 > ---

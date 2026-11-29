@@ -37,6 +37,13 @@ do with your report.
 If the domain is `full-corpus`, audit all artifact domains in sequence (requirements →
 architecture → stories) and produce one combined report with per-domain sections.
 
+## Existing projects
+
+If `config.yaml` has `brownfield.enabled: true`, read
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md`. In every domain, report **FAIL**
+for a plan that moves, renames, restructures, or converts legacy code or documents, or
+that changes a legacy path or shared surface without a decided CQ.
+
 ## Audit checklists by domain
 
 ---

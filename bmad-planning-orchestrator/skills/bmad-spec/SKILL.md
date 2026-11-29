@@ -162,5 +162,13 @@ X reduced by Y%".
 
 See `REFERENCE.md` for extended distillation patterns and edge cases.
 
+## Existing projects (brownfield)
+
+If `brownfield.enabled` is `true` in `config.yaml`, read and follow
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md` before writing. It overrides this
+skill's file names, layout, and templates for legacy work.
+
+A spec for a fix or extension of legacy behavior follows the existing spec convention, not `SPEC.md`.
+
 > ---
 > Part of the **BMAD Planning & Orchestrator** plugin — a Claude Code harness for the **BMAD Method** by the **BMAD Code Organization** (https://github.com/bmad-code-org/BMAD-METHOD). Implements the spirit of `bmad-spec`. All methodology credit belongs to the BMAD Code Organization.

@@ -135,5 +135,14 @@ and write it to `<output>/parallelization-plan.md`.
 See [REFERENCE.md](REFERENCE.md) for the wave algorithm, conflict classes, and merge-order
 rationale.
 
+## Existing projects (brownfield)
+
+If `brownfield.enabled` is `true` in `config.yaml`, read and follow
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md` before writing. It overrides this
+skill's file names, layout, and templates for legacy work.
+
+Only BMAD stories are planned. Say that legacy-format tasks are not in any wave, so their
+file overlaps are unchecked.
+
 > ---
 > Part of the **BMAD Planning & Orchestrator** plugin — a Claude Code harness for the **BMAD Method** by the **BMAD Code Organization** (https://github.com/bmad-code-org/BMAD-METHOD). Implements the spirit of `bmad-parallel-plan`. All methodology credit belongs to the BMAD Code Organization.

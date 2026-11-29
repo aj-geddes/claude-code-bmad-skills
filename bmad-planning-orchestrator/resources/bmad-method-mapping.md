@@ -24,7 +24,7 @@ This file maps every skill in the BMAD Planning & Orchestrator plugin to its ups
 | `bmad-product-brief` | `bmad-business-analyst` | Phase 1: Analysis | Guided discovery conversation; produces `product-brief.md`; persona Mary (Business Analyst) |
 | `bmad-research` | `bmad-market/domain/technical-research` | Phase 1: Analysis | Live web research (market, competitive, technical, domain); cited `research-report.md` |
 | `bmad-brainstorm` | `bmad-brainstorming` | Phase 1: Analysis | Structured ideation (SCAMPER, SWOT, 5 Whys, Six Thinking Hats, etc.); `brainstorming-report.md` |
-| `bmad-document-project` | `bmad-document-project` | Phase 1: Analysis (brownfield) | READ-ONLY codebase scan; produces `project-documentation.md` as brownfield planning ground truth |
+| `bmad-document-project` | `bmad-document-project` | Phase 1: Analysis (brownfield) | READ-ONLY codebase scan; produces `project-documentation.md` as brownfield planning ground truth, including existing spec / plan / task conventions (brownfield zone rules are an extension of this plugin) |
 | `bmad-prd` | `bmad-prd` | Phase 2: Planning | PRD facilitator (John the PM); FR-###, NFR-###, MoSCoW, RICE, epics outline; `prd.md` |
 | `bmad-tech-spec` | `bmad-tech-spec` | Phase 2: Planning (Quick Flow) | Lightweight planning doc for 1–15 story scope; replaces PRD + architecture for Quick Flow track |
 | `bmad-architecture` | `bmad-create-architecture` | Phase 3: Solutioning | System design, ADRs, FR/NFR coverage matrix; semantic conflict prevention; persona Winston (Architect) |

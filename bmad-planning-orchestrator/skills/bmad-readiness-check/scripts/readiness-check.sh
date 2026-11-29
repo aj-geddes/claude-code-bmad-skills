@@ -245,6 +245,18 @@ echo -e "${BLUE}Clarification questions (CQ):${NC}"
 echo "  Open: $CQ_OPEN   Provisional: $CQ_PROV   Stories blocked by Open CQs: $CQ_BLOCKED"
 echo ""
 
+# ── Existing-project protection (brownfield) ──────────────────────────────────
+BF_CHECK="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../scripts" && pwd)/brownfield-check.sh"
+BF_RC=0
+BF_OUT=$(sh "$BF_CHECK" "$OUTPUT_DIR" 2>&1) || BF_RC=$?
+case "$BF_OUT" in
+    *"BROWNFIELD: disabled"*) BF_STATE="disabled" ;;
+    *) if [ "$BF_RC" -eq 0 ]; then BF_STATE="pass"; else BF_STATE="fail"; fi ;;
+esac
+echo -e "${BLUE}Existing-project protection (brownfield):${NC}"
+printf '%s\n' "$BF_OUT" | sed 's/^/  /'
+echo ""
+
 # ── Verdict logic ──────────────────────────────────────────────────────────────
 # PASS   : FR≥90, NFR≥90 (or unlabelled), quality≥80, no blockers
 # CONCERNS: at least one criterion in 80-89 range or quality 70-79
@@ -289,6 +301,14 @@ if [ "$CQ_BLOCKED" -gt 0 ]; then
 elif [ "$CQ_OPEN" -gt 0 ]; then
     CONCERNS_LIST+=("$CQ_OPEN Open CQ(s) in cq-log.md — decide them via bmad-cq before compiling the affected stories")
     [ "$VERDICT" = "PASS" ] && VERDICT="CONCERNS"
+fi
+
+if [ "$BF_RC" -eq 1 ]; then
+    FAIL_LIST+=("Brownfield config error — see the CONFIG ERROR line above; fix the brownfield: block in config.yaml")
+    VERDICT="FAIL"
+elif [ "$BF_RC" -ne 0 ]; then
+    FAIL_LIST+=("Brownfield check found violations (exit $BF_RC) — see the lines above; fix the plan or have the user decide a CQ via bmad-cq")
+    VERDICT="FAIL"
 fi
 
 # Set exit code
@@ -336,7 +356,7 @@ if [ "$VERDICT" = "PASS" ]; then
 fi
 
 # Print machine-readable summary line for the skill to parse
-echo "SUMMARY: verdict=$VERDICT fr_coverage=${FR_COVERAGE}pct nfr_coverage=${NFR_COVERAGE}pct arch_quality=${ARCH_SCORE}pct cq_open=${CQ_OPEN} cq_provisional=${CQ_PROV} cq_blocked_stories=${CQ_BLOCKED}"
+echo "SUMMARY: verdict=$VERDICT fr_coverage=${FR_COVERAGE}pct nfr_coverage=${NFR_COVERAGE}pct arch_quality=${ARCH_SCORE}pct cq_open=${CQ_OPEN} cq_provisional=${CQ_PROV} cq_blocked_stories=${CQ_BLOCKED} brownfield=${BF_STATE}"
 echo "ARTIFACTS: req=$REQ_DOC arch=$ARCH_FILE epics=${EPICS_FILE:-none} stories_dir=${STORIES_DIR:-none} story_count=$STORY_COUNT"
 echo ""
 

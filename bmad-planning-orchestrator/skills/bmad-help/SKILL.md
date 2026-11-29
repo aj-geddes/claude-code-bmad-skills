@@ -126,5 +126,14 @@ Full decision table with edge cases: [REFERENCE.md](${CLAUDE_PLUGIN_ROOT}/skills
 - Use `decision-log.md` to read the confirmed track; if absent, ask the user to confirm
   the track before recommending track-specific steps.
 
+## Existing projects (brownfield)
+
+If `brownfield.enabled` is `true` in `config.yaml`, read and follow
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md` before writing. It overrides this
+skill's file names, layout, and templates for legacy work.
+
+Do not push legacy-only work into the BMAD pipeline. Missing PRD, architecture, or stories
+is not a gap for it; point to the existing convention.
+
 > ---
 > Part of the **BMAD Planning & Orchestrator** plugin — a Claude Code harness for the **BMAD Method** by the **BMAD Code Organization** (https://github.com/bmad-code-org/BMAD-METHOD). Implements the spirit of `bmad-help`. All methodology credit belongs to the BMAD Code Organization.

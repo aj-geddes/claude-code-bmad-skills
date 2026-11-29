@@ -15,7 +15,7 @@ description: |
   acceptance-criteria summary, locked-sections note, and a schemaVersion field.
   See REFERENCE.md (bundled) for the full manifest schema and adapter notes for
   git-worktree parallel development and autonomous dependency-graph orchestrators.
-allowed-tools: Read, Write, Edit, Glob, Grep, TodoWrite
+allowed-tools: Read, Write, Edit, Bash, Glob, Grep, TodoWrite
 ---
 
 # BMAD Handoff
@@ -163,6 +163,16 @@ The coordinator merges, computes waves, sorts, and writes the manifest.
 5. Do not filter out stories based on anything other than `ready-for-dev` status —
    dependency resolution is the dev tool's job.
 6. If the user asks to "re-run" or "refresh" the manifest, overwrite the existing file.
+
+## Existing projects (brownfield)
+
+If `brownfield.enabled` is `true` in `config.yaml`, read and follow
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md` before writing. It overrides this
+skill's file names, layout, and templates for legacy work.
+
+Run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/brownfield-check.sh" <output-folder>` first. Exit 1:
+stop. Exit 2: leave each violating story out of the manifest and report it. Legacy-format
+tasks are not in the manifest; say so.
 
 ---
 

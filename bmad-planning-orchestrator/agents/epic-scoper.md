@@ -56,6 +56,10 @@ rules, source document paths). Then read:
    already scoped. You must not claim paths that another epic has already declared unless you
    flag them as shared/contended and propose serialization.
 
+If `config.yaml` has `brownfield.enabled: true`, also read
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md`. Prefer scopes in the new zone, and
+list every legacy-zone path a story would need as a Legacy Touchpoint awaiting a CQ.
+
 ## Step 2 — Cluster requirements into stories
 
 Group this epic's FRs into natural story-sized slices. A story is "small enough for one agent

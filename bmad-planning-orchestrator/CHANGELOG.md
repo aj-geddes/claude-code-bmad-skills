@@ -4,6 +4,29 @@ All notable changes to the **BMAD Planning & Orchestrator** plugin are recorded
 here. The plugin tracks the **BMAD Method v6.x** by the BMAD Code Organization;
 each release notes the upstream line it follows.
 
+## [0.8.0] — 2026-11-30
+
+Tracks upstream **BMAD Method v6.x**.
+
+### Added
+- **Existing-project (brownfield) support**: `resources/brownfield-guide.md`, a
+  `brownfield:` block in `config.yaml` (legacy and new zones), "Existing Project
+  Constraints" in `project-context.md`, and `## Legacy Touchpoints` in the story template.
+- `scripts/brownfield-check.sh` — a story may plan a change to a legacy path only
+  through a Legacy Touchpoint backed by a decided CQ that names the path.
+- `bmad-document-project` records existing spec / plan / task conventions and proposes zones.
+- Planning skills and subagents follow the brownfield guide when it is enabled.
+- `bmad-readiness-check` fails on brownfield violations; `bmad-handoff` leaves violating
+  stories out (and now allows `Bash` to run the check).
+
+### Changed
+- `bmad-init` no longer rewrites an existing `config.yaml`; a re-run updates only the
+  project name and track.
+
+### Fixed
+- `bmad-init` could write into a folder of existing project files. It now stops (exit 3)
+  unless the user confirms with `--adopt`, and never replaces a non-BMAD `config.yaml`.
+
 ## [0.7.0] — 2026-11-29
 
 Tracks upstream **BMAD Method v6.x**.

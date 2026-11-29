@@ -103,9 +103,64 @@ bmad-output/
      document_output: "Vietnamese"
    ```
 
-> **Lưu ý:** chạy lại script khởi tạo của `bmad-init` sẽ **ghi đè** `config.yaml`, nên các chỉnh sửa tay trong file này bị mất. `project-context.md` và `decision-log.md` đã có nội dung thì được giữ nguyên.
+> **Lưu ý:** chạy lại script khởi tạo của `bmad-init` **giữ nguyên** `config.yaml`, chỉ cập nhật tên dự án và track. `project-context.md`, `decision-log.md` và `cq-log.md` đã có nội dung cũng được giữ nguyên. Nếu thư mục đích có file không do BMAD tạo, script dừng lại và không ghi gì.
 
-Với **dự án đã có code**, chạy `bmad-document-project` trước để ghi lại hiện trạng. Skill này chỉ đọc code.
+Với **dự án đã có code hoặc tài liệu**, làm theo mục dưới đây.
+
+### Áp dụng vào dự án có sẵn
+
+Nguyên tắc: **phần mới làm theo BMAD**. Phần đã có (code và cách tổ chức spec, plan, task) **giữ nguyên**, việc làm tiếp trên phần đó cũng ghi theo cách cũ.
+
+| Công việc | Cách tổ chức |
+|-----------|--------------|
+| Tính năng, module mới | BMAD, ghi trong thư mục kết quả (mặc định `bmad-output/`) |
+| Sửa lỗi hoặc mở rộng phần cũ | Spec, plan, task theo mẫu cũ, đặt đúng chỗ cũ |
+| Tính năng mới có nối vào phần cũ | Lập kế hoạch bằng BMAD; thay đổi ở phía cũ theo quy ước cũ và ghi vào Legacy Touchpoints |
+
+**Các bước:**
+
+1. Commit trước, để còn khôi phục được.
+2. Chạy `bmad-document-project`. Skill này chỉ đọc code, ghi lại hiện trạng và quy ước của spec, plan, task (mục *Existing Artifact Conventions*), rồi **đề xuất** các vùng. Hãy kiểm tra lại phần này vì các bước sau dựa vào nó.
+3. Chạy `bmad-init` với thư mục kết quả **không trùng** thư mục tài liệu cũ.
+4. Xác nhận các vùng. Chúng được ghi vào `config.yaml` (sửa đường dẫn cho đúng dự án):
+
+   ```yaml
+   brownfield:
+     enabled: true
+     legacy_code: ["src/**"]
+     legacy_docs: ["specs/**", "plans/**", "tasks/**"]
+     new_code: ["src/modules/billing-v2/**"]   # vùng mới, được ưu tiên hơn vùng cũ
+   ```
+
+   Mỗi đường dẫn là một file hoặc thư mục, có thể kết thúc bằng `/**`.
+5. Điền mục *Existing Project Constraints* trong `project-context.md`.
+6. Nên thêm dòng sau vào `CLAUDE.md` của dự án, để quy tắc vẫn được nạp khi bạn không chạy skill BMAD, kể cả lúc code:
+
+   ```text
+   Trước khi lập kế hoạch hoặc sửa code, đọc và tuân theo mục
+   "Existing Project Constraints" trong bmad-output/project-context.md.
+   ```
+
+**Sửa file thuộc vùng cũ từ một story:** ghi một CQ nêu đúng từng đường dẫn, tự bạn chốt (chốt tạm cũng được), rồi liệt kê file đó trong cả *Owned File/Module Scope* lẫn *Legacy Touchpoints*:
+
+```markdown
+## Legacy Touchpoints
+
+- `src/app/router.ts` — CQ-004 — đăng ký route mới
+```
+
+Kiểm tra (thường do skill tự chạy; `bmad-readiness-check` báo **FAIL** nếu có vi phạm):
+
+```bash
+sh "${CLAUDE_PLUGIN_ROOT}/scripts/brownfield-check.sh" bmad-output
+```
+
+**Giới hạn:**
+
+- Script chỉ đọc phạm vi file mà story khai báo. Đường dẫn không thuộc vùng nào sẽ **không** bị báo.
+- Các quy tắc còn lại (không di chuyển, không đổi tên, viết theo mẫu cũ) là chỉ dẫn cho Claude, không phải cơ chế chặn. Không có gì ngăn công cụ dev sửa file lúc code. Hãy xem `git status` và `git diff` sau mỗi bước.
+- Task ghi theo kiểu cũ không được `bmad-sprint-planning`, `bmad-parallel-plan` và `bmad-handoff` theo dõi.
+- Nếu `config.yaml` được tạo bằng phiên bản cũ của plugin, hãy tự thêm khối `brownfield:`.
 
 ---
 
@@ -285,6 +340,7 @@ Nếu dùng cùng plugin lập kế hoạch, hãy đặt `environment.manager: p
 | Cài xong không thấy skill | `/reload-plugins`, nếu chưa được thì khởi động lại Claude Code |
 | Claude không tự chọn skill | Gọi đích danh `/bmad-planning-orchestrator:<skill>` |
 | Báo thiếu `project-context.md` | Chạy `bmad-init` |
+| `bmad-init` báo `STOP` | Thư mục đích có file không do BMAD tạo. Chọn thư mục khác. Chỉ dùng `--adopt` khi bạn chắc những file đó được phép dùng làm workspace |
 | `bmad-help` vẫn đề xuất `bmad-ux` | Xem ghi chú bên dưới |
 | Gợi ý cuối lượt đòi tạo product brief | Bước Analysis là tùy chọn, có thể bỏ qua gợi ý này |
 | `bmad-handoff` không tạo file | Cần ít nhất một story có `**Status:** ready-for-dev` |

@@ -28,6 +28,25 @@ _The shape of the work at a high level — the major capabilities or epics in pl
 _Non-negotiables: tech stack mandates, budget, timeline, compliance, platform limits,
 existing systems we must integrate with._
 
+## Existing Project Constraints
+
+_Greenfield project: delete this section. Existing project: fill it in; these rules are
+binding. Keep the paths in step with `brownfield:` in `config.yaml`._
+
+### Legacy zone
+- **Code:** _e.g. `src/**`, except the new zone below_
+- **Documents:** _e.g. `specs/**`, `plans/**`, `tasks/**`_
+- Keep the existing architecture, folder layout, and file names.
+- Do not move, rename, merge, or convert existing documents to BMAD shape.
+- Work on legacy behavior is recorded in the existing convention: read at least two
+  files of the same kind first, then match their location, name, sections, and numbering.
+- Convention unclear, or existing files disagree: ask the user. Do not guess.
+
+### New zone
+- **Code:** _e.g. `src/modules/<new-name>/**`_
+- Architecture and documents follow BMAD, written in the BMAD output folder.
+- Link to legacy documents; do not copy their content.
+
 ## Non-Goals
 
 _Explicitly out of scope. Listing these prevents drift later — be specific._

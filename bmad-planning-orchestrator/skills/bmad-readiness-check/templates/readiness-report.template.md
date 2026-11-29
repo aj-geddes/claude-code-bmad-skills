@@ -108,6 +108,16 @@ _(Result values: PASS · FAIL)_
 
 ---
 
+## Existing-Project Protection
+
+**Result:** {{brownfield_result}} _(PASS · FAIL · Not applicable: brownfield disabled)_
+
+{{brownfield_findings}}
+_(Script violations, plus any planned move, rename, restructure, document conversion,
+or unapproved shared-surface change. Or write "None.")_
+
+---
+
 ## Issues Summary
 
 ### Blockers — must fix before implementation begins

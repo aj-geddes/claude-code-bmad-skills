@@ -145,6 +145,14 @@ Main context assembles final brief from subagent outputs plus the conversation n
 - `${CLAUDE_PLUGIN_ROOT}/skills/bmad-product-brief/scripts/validate-brief.sh` — Completeness validator
 - `${CLAUDE_PLUGIN_ROOT}/skills/bmad-product-brief/scripts/discovery-checklist.sh` — Full question list (printable)
 
+## Existing projects (brownfield)
+
+If `brownfield.enabled` is `true` in `config.yaml`, read and follow
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md` before writing. It overrides this
+skill's file names, layout, and templates for legacy work.
+
+Describe existing capabilities as they are; link to legacy documents.
+
 ---
 
 > ---

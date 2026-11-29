@@ -95,6 +95,16 @@ so that **{{business value}}**.
 - `{{tests/path/**}}`
 - Shared/contended (must serialize if another story also lists it): `{{path/to/shared_file}}`
 
+## Legacy Touchpoints
+
+<!-- Existing projects only (brownfield.enabled in config.yaml). One bullet per legacy-zone
+     path this story creates or modifies, spelled as in Owned Scope, citing a decided CQ
+     whose text names that path:
+     - `path/to/legacy_file` — CQ-NNN — smallest change needed
+     Leave "none" otherwise. -->
+
+- none
+
 ## Learnings from Previous Stories
 
 <!-- Carried forward from completed sibling stories: chosen patterns, gotchas, helpers

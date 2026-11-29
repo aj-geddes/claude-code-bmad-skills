@@ -48,7 +48,7 @@ Ask which intent applies if ambiguous; never silently regenerate an existing doc
 
 ### Create — initial scan
 
-Use TodoWrite to track the six scan passes below. Complete every pass before writing
+Use TodoWrite to track the seven scan passes below. Complete every pass before writing
 the final document.
 
 **Pass 1 — Repository skeleton**
@@ -137,6 +137,27 @@ Capture: external HTTP APIs called (domains/service names, not secrets), databas
 type and ORM/driver, message queues or event buses, object storage, third-party
 services (payment, email, auth providers — names only).
 
+**Pass 7 — Existing artifact conventions**
+
+Find how the project already writes specs, plans, and tasks, whatever the names or tool.
+
+```
+Glob: **/{spec,specs,plan,plans,task,tasks,docs,rfc,rfcs,adr,adrs,stories,tickets}/**/*.md
+Glob: **/*{spec,plan,task,todo,roadmap}*.md
+Glob: .specify/**, .kiro/**, openspec/**, .taskmaster/**, CLAUDE.md, AGENTS.md, CONTRIBUTING.md
+```
+
+Skip dependency and build folders. For each kind of artifact, read at least two examples
+(plus any template or written rule) and record: location, file-name pattern, numbering,
+required headings in order, status markers, how the kinds link to each other, language,
+and the tool if the files show one. Cite the files read. Mark anything seen in only one
+file as unconfirmed. Where examples disagree, record both and add an Open Question; do
+not pick one. None found: write "None found".
+
+Then **propose** the zones (legacy code, legacy documents, new code) to the user. Do not
+treat them as decided: `bmad-init` writes `brownfield:` to `config.yaml` after the user
+confirms (if the workspace exists, hand the proposal to its Update intent).
+
 **Write the document**
 
 Fill `${CLAUDE_PLUGIN_ROOT}/skills/bmad-document-project/templates/project-documentation.template.md`
@@ -163,12 +184,13 @@ Do NOT regenerate the full document from scratch if only part has changed.
 
 Read the existing `project-documentation.md` and verify:
 
-- [ ] All six scan areas have content (not blank or "not detected" for everything)
+- [ ] All seven scan areas have content (not blank or "not detected" for everything)
 - [ ] Stack section names the primary language, framework, and major deps
 - [ ] Entry points section names at least one bootstrap/start file
 - [ ] Module structure lists recognizable domain names
 - [ ] Conventions covers naming style and error handling
 - [ ] Integration points lists external dependencies (or explicitly states "none")
+- [ ] Existing artifact conventions cite the files read, or state "None found"
 - [ ] No fabricated file paths (cross-check one or two with Glob)
 
 Report a pass/fail checklist. Offer to fill gaps rather than silently editing.

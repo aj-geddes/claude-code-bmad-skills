@@ -29,6 +29,16 @@ languages:
   communication: "English"
   document_output: "English"
 
+# Existing project: protect what is already there (see resources/brownfield-guide.md).
+# Zones are declared here; the conventions of the legacy zone are recorded in
+# project-documentation.md ("Existing Artifact Conventions").
+# Paths are a file or directory, optionally ending in /**.
+brownfield:
+  enabled: false
+  legacy_code: []        # e.g. ["src/**"]
+  legacy_docs: []        # e.g. ["specs/**", "plans/**", "tasks/**"]
+  new_code: []           # carve-outs for new modules; win over legacy
+
 # Delivery is COUNT-BASED: track stories remaining / completion rate.
 # No story points, no velocity, no burndown.
 delivery:

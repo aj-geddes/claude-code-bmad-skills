@@ -286,5 +286,14 @@ case file using the template. Delete scratch files after synthesis.
 - `/bmad-planning-orchestrator:bmad-readiness-check` — if investigation reveals
   systemic planning gaps before the fix story is safe to hand off
 
+## Existing projects (brownfield)
+
+If `brownfield.enabled` is `true` in `config.yaml`, read and follow
+`${CLAUDE_PLUGIN_ROOT}/resources/brownfield-guide.md` before writing. It overrides this
+skill's file names, layout, and templates for legacy work.
+
+For a defect in legacy behavior, record the fix task in the existing convention; the case
+file stays in the output folder.
+
 > ---
 > Part of the **BMAD Planning & Orchestrator** plugin — a Claude Code harness for the **BMAD Method** by the **BMAD Code Organization** (https://github.com/bmad-code-org/BMAD-METHOD). Implements the spirit of `bmad-investigate`. All methodology credit belongs to the BMAD Code Organization.
