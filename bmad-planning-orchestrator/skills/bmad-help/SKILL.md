@@ -33,6 +33,7 @@ Analysis  ──►  Planning  ──►  Solutioning  ──►  Implementation
 | Planning (required) | prd.md OR tech-spec.md, epics.md | `bmad-prd` / `bmad-tech-spec` / `bmad-epics-and-stories` |
 | Planning — UX (only if UI) | ux-design.md | `bmad-ux` |
 | Solutioning (track-dependent) | architecture.md | `bmad-architecture` |
+| Solutioning — DevOps (required Enterprise, else optional) | devops-plan.md | `bmad-devops` |
 | Implementation-handoff (required) | {epic}.{story}.{slug}.story.md (ready-for-dev) | `bmad-epics-and-stories` → `bmad-sprint-planning` |
 
 Threaded across every phase: **project-context.md** (the project "constitution") and
@@ -93,8 +94,8 @@ Evaluate in order; recommend the first unmet step for the active track.
 3. Project has a UI and no `ux-design.md` (BMad/Enterprise) → `bmad-ux`.
 4. Track needs architecture and no `architecture.md` (BMad/Enterprise) →
    `bmad-architecture`. (Quick Flow skips architecture.)
-5. Enterprise and no security/devops planning → `bmad-architecture` (security + devops
-   sections / handoff).
+5. Enterprise: no security planning → `bmad-architecture` (security sections); no
+   `devops-plan.md` → `bmad-devops`. Other tracks: offer `bmad-devops` if something gets deployed.
 6. No `epics.md` (BMad/Enterprise) → `bmad-epics-and-stories` (epic breakdown).
 7. No story files under `stories/` → `bmad-epics-and-stories` (create ready-for-dev stories).
 8. A story lists an **Open CQ** in `## Clarifications (CQ)` → `bmad-cq` (Decide). It cannot

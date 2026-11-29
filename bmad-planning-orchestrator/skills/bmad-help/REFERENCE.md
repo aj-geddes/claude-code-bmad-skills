@@ -57,7 +57,7 @@ Everything in BMad Method, plus:
 | Step | Artifact | Skill | Status |
 |------|----------|-------|--------|
 | Security plan | architecture.md (security sections) | bmad-architecture | required |
-| DevOps / deployment plan | architecture.md (devops sections) / handoff | bmad-architecture | required |
+| DevOps / deployment plan | devops-plan.md | bmad-devops | required |
 
 ## Full decision table
 
@@ -70,7 +70,8 @@ Evaluate top-down; the first unmet row for the ACTIVE track is the recommendatio
 | 3 | No prd.md AND no tech-spec.md | bmad-tech-spec / bmad-prd | tech-spec for Quick Flow, PRD otherwise |
 | 4 | Has UI, no ux-design.md (BMad/Ent) | bmad-ux | Skip if no UI |
 | 5 | Needs architecture, no architecture.md | bmad-architecture | Quick Flow skips |
-| 6 | Enterprise, no security/devops sections | bmad-architecture | Enterprise only |
+| 6 | Enterprise, no security sections | bmad-architecture | Enterprise only |
+| 6a | Enterprise, no devops-plan.md | bmad-devops | Optional on other tracks |
 | 7 | No epics.md (BMad/Ent) | bmad-epics-and-stories | Quick Flow uses tech-spec instead |
 | 8 | No story files | bmad-epics-and-stories | Compile context objects |
 | 9 | Stories exist, some not ready-for-dev | bmad-epics-and-stories | Finish compiling |

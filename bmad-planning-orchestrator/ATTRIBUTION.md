@@ -39,6 +39,44 @@ skill to its upstream BMAD counterpart is documented in
 upstream version targeted by each plugin release is recorded in
 [`CHANGELOG.md`](CHANGELOG.md).
 
+## Third-party material
+
+The `bmad-devops` skill adapts ideas from
+[bmad-module-infrastructure-devops](https://github.com/matthew-on-git/bmad-module-infrastructure-devops)
+(commit `6dabd5d`): its infrastructure checklist domains (rewritten as planning
+questions in `skills/bmad-devops/CHECKLIST.md`), the six-dimension architecture
+feasibility review, the review and escalation flow, and several operating principles.
+Its license is reproduced below.
+
+```text
+MIT License
+
+Copyright (c) 2025 BMad Code, LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+TRADEMARK NOTICE:
+BMad™ , BMAD-CORE™ and BMAD-METHOD™ are trademarks of BMad Code, LLC. The use of these 
+trademarks in this software does not grant any rights to use the trademarks 
+for any other purpose.
+```
+
 ## Concepts adopted from the BMAD Method
 
 The following BMAD shapes and ideas are used by this plugin and are credited to

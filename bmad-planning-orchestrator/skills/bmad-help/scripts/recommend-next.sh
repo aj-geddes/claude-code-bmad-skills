@@ -28,6 +28,7 @@ HAS_SPEC="$(get HAS_SPEC)"
 HAS_EPICS="$(get HAS_EPICS)"
 HAS_UX="$(get HAS_UX)"
 HAS_ARCH="$(get HAS_ARCH)"
+HAS_DEVOPS="$(get HAS_DEVOPS)"
 HAS_STORIES="$(get HAS_STORIES)"
 STORY_COUNT="$(get STORY_COUNT)"
 READY_COUNT="$(get READY_COUNT)"
@@ -71,8 +72,11 @@ elif [ "$needs_arch" = "1" ] && [ "${HAS_ARCH:-0}" != "1" ]; then
   SKILL="bmad-architecture"
   WHY="No architecture.md. This track requires solutioning before stories."
   if [ "$TRACK" = "enterprise" ]; then
-    NOTE="Enterprise: include security + DevOps/deployment planning in the architecture handoff."
+    NOTE="Enterprise: include security planning here; bmad-devops (deployment plan) follows."
   fi
+elif [ "$TRACK" = "enterprise" ] && [ "${HAS_DEVOPS:-0}" != "1" ]; then
+  SKILL="bmad-devops"
+  WHY="No devops-plan.md. Enterprise requires environment and deployment planning before epics and stories."
 elif [ "$needs_epics" = "1" ] && [ "${HAS_EPICS:-0}" != "1" ]; then
   SKILL="bmad-epics-and-stories"
   WHY="No epics.md. Break the PRD into epics before story compilation."

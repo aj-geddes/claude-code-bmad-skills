@@ -96,7 +96,7 @@ ANALYSIS (optional)   brainstorm · research · product-brief · prfaq · spec
     │
 PLANNING              prd  (or tech-spec for Quick Flow)
     │
-SOLUTIONING           ux (if UI) · architecture · epics-and-stories · readiness-check
+SOLUTIONING           ux (if UI) · architecture · devops · epics-and-stories · readiness-check
     │                                                   └── "Planning Ends Here"
 ORCHESTRATION         sprint-planning · parallel-plan · handoff
     │
@@ -108,7 +108,7 @@ you which skill to run next.
 
 ---
 
-## Skill catalog (21 skills)
+## Skill catalog (22 skills)
 
 **Orchestration spine**
 - `bmad-help` — “what do I run next?” router; skips optional phases
@@ -128,6 +128,7 @@ you which skill to run next.
 **Solutioning**
 - `bmad-ux` — two-document UX contract: `DESIGN.md` (tokens, WCAG AA) + `EXPERIENCE.md` (journeys)
 - `bmad-architecture` — `architecture.md` + ADRs; systematic NFR coverage; **semantic-conflict prevention**
+- `bmad-devops` — `devops-plan.md`: local / dev / staging / production on cloud, on-prem or hybrid; tool selection (Docker, Kubernetes, Terraform, Ansible, CI systems, Argo CD / Flux); artifact catalog; parity & local simulation; config & secrets inventory, CI/CD design, rollback, runbooks → DevOps work items
 - `bmad-epics-and-stories` — shards into epics + `{epic}.{story}.{slug}.story.md` compiled-context stories with **owned-file scope**
 - `bmad-readiness-check` — PASS / CONCERNS / FAIL gate before handoff
 

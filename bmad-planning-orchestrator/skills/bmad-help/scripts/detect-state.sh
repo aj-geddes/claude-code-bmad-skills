@@ -72,6 +72,7 @@ echo ""
 
 echo -e "${BLUE}Solutioning:${NC}"
 mark "$OUT/architecture*.md $OUT/solutioning/architecture*.md" "architecture"; HAS_ARCH=$?
+mark "$OUT/devops-plan*.md $OUT/solutioning/devops-plan*.md" "devops-plan"; HAS_DEVOPS=$?
 echo ""
 
 echo -e "${BLUE}Implementation-handoff:${NC}"
@@ -173,6 +174,7 @@ echo "HAS_SPEC=$([ $HAS_SPEC -eq 0 ] && echo 1 || echo 0)"
 echo "HAS_EPICS=$([ $HAS_EPICS -eq 0 ] && echo 1 || echo 0)"
 echo "HAS_UX=$([ $HAS_UX -eq 0 ] && echo 1 || echo 0)"
 echo "HAS_ARCH=$([ $HAS_ARCH -eq 0 ] && echo 1 || echo 0)"
+echo "HAS_DEVOPS=$([ $HAS_DEVOPS -eq 0 ] && echo 1 || echo 0)"
 echo "HAS_STORIES=$([ $HAS_STORIES -eq 0 ] && echo 1 || echo 0)"
 echo "STORY_COUNT=${STORY_COUNT}"
 echo "READY_COUNT=${READY_COUNT}"

@@ -146,7 +146,7 @@ bmad-init (Enterprise)
       → bmad-architecture (with security/infra ADRs)
         → bmad-ux (optional)
           → security planning addendum
-            → DevOps planning addendum
+            → DevOps planning addendum (bmad-devops → devops-plan.md)
               → bmad-readiness-check (gate)
                 → bmad-epics-and-stories (includes Security and DevOps story streams)
                   → bmad-sprint-planning

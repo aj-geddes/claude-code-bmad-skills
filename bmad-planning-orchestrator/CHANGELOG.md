@@ -4,6 +4,25 @@ All notable changes to the **BMAD Planning & Orchestrator** plugin are recorded
 here. The plugin tracks the **BMAD Method v6.x** by the BMAD Code Organization;
 each release notes the upstream line it follows.
 
+## [0.7.0] — 2026-11-29
+
+Tracks upstream **BMAD Method v6.x**.
+
+### Added
+- **`bmad-devops`** — deployment planning for local, dev, staging and production
+  (`devops-plan.md` template, Create / Update / Validate). Plans only.
+  Adds an architecture feasibility gate, a planning coverage checklist
+  (`CHECKLIST.md`) with READY / CONDITIONAL / NOT READY verdict, and a brownfield
+  Assess intent. Adapted from `matthew-on-git/bmad-module-infrastructure-devops`
+  (MIT, see `ATTRIBUTION.md`).
+- `bmad-devops` guides: deployment targets (local / cloud / on-prem / hybrid),
+  tool selection (incl. Argo CD vs Flux), per-tool artifact specifications, and
+  environment parity with simulation levels and a difference register. Plan
+  template gains an artifact catalog (`ART-NN`) that `bmad-epics-and-stories`
+  carries into stories.
+- `bmad-help` detects `devops-plan.md` and routes Enterprise projects to
+  `bmad-devops` before epics and stories.
+
 ## [0.6.0] — 2026-11-29
 
 Tracks upstream **BMAD Method v6.x**.

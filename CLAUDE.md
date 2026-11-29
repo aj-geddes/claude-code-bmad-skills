@@ -25,7 +25,7 @@ it off instead. This is the line reviewers must protect (`bmad-builder`'s
 .claude-plugin/marketplace.json          # marketplace "bmad-method-harness", one plugin entry → ./bmad-planning-orchestrator
 bmad-planning-orchestrator/
 ├── .claude-plugin/plugin.json           # manifest: name, version, userConfig, hooks path
-├── skills/<skill>/SKILL.md              # 20 auto-discovered, model-invoked skills (+ REFERENCE.md, scripts/, templates/)
+├── skills/<skill>/SKILL.md              # 22 auto-discovered, model-invoked skills (+ REFERENCE.md, scripts/, templates/)
 ├── agents/*.md                          # planning subagents (story-author, epic-scoper, readiness-auditor)
 ├── hooks/hooks.json + scripts/          # SessionStart context load + Stop "next step" nudge
 ├── scripts/*                            # SHARED utils referenced by skills via ${CLAUDE_PLUGIN_ROOT}

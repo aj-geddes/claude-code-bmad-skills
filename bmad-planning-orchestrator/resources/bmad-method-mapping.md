@@ -29,6 +29,7 @@ This file maps every skill in the BMAD Planning & Orchestrator plugin to its ups
 | `bmad-tech-spec` | `bmad-tech-spec` | Phase 2: Planning (Quick Flow) | Lightweight planning doc for 1–15 story scope; replaces PRD + architecture for Quick Flow track |
 | `bmad-architecture` | `bmad-create-architecture` | Phase 3: Solutioning | System design, ADRs, FR/NFR coverage matrix; semantic conflict prevention; persona Winston (Architect) |
 | `bmad-ux` | `bmad-ux-designer` | Phase 3: Solutioning (optional) | Visual system (`DESIGN.md`) + user journeys (`EXPERIENCE.md`); WCAG 2.1 AA contract; persona Sally (UX) |
+| `bmad-devops` | *(extension — adapts ideas from community module `bmad-module-infrastructure-devops`)* | Phase 3: Solutioning (required Enterprise) | Local / dev / staging / production deployment planning; `devops-plan.md` + DevOps work items for story creation |
 | `bmad-readiness-check` | `bmad-check-implementation-readiness` | Phase 3: Solutioning gate | Cross-references PRD, architecture, and epics for coverage; PASS / CONCERNS / FAIL verdict before stories begin |
 | `bmad-epics-and-stories` | `bmad-create-epics-and-stories` | Phase 4: Implementation handoff | Shards PRD + architecture into `epics.md` + per-story context objects; compiled self-contained ~8K-token story files; the last planning artifact |
 | `bmad-sprint-planning` | `bmad-sprint-planning` | Phase 4: Orchestration handoff | Sequences stories by dependency; assigns parallel waves; emits `sprint-status.yaml`; no velocity, no points |
@@ -53,7 +54,7 @@ Phase 2: Planning (required)
   BMad / Enterprise: bmad-prd
 
 Phase 3: Solutioning (track-dependent)
-  bmad-architecture, bmad-ux (optional), bmad-readiness-check
+  bmad-architecture, bmad-ux (optional), bmad-devops, bmad-readiness-check
 
 Phase 4: Implementation handoff (required)
   bmad-epics-and-stories → bmad-sprint-planning
