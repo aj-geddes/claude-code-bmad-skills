@@ -55,7 +55,7 @@
 
 ## Functional Requirements
 
-> Format: `FR-###: <PRIORITY> — <capability>`. One capability each, with 3-5 testable acceptance criteria. Describe WHAT, not HOW. IDs are immutable; never renumber — append new ones.
+> Format: `FR-###: <PRIORITY> — <capability>`. One capability each, with 3-5 testable acceptance criteria. Describe WHAT, not HOW. IDs are immutable; never renumber — append new ones. A requirement that exists because of a logged decision ends its heading with `(implements D-NNN)` — see `decision-log.md`.
 
 ### FR-001: {{FR_1_TITLE}} — [MUST | SHOULD | COULD | WON'T]
 **Description:** {{FR_1_DESCRIPTION}}

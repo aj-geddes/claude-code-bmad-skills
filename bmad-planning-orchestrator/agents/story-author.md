@@ -52,7 +52,8 @@ source documents (PRD, architecture, UX design, existing stories). Load each ref
 source document in full before writing a single line of the story.
 
 Also read any existing completed story files (`status: done`) in the stories folder —
-scan their Dev Agent Record and Learnings sections for patterns, gotchas, and naming
+scan their Dev Agent Record and Learnings sections (and `lessons-learned.md` L-IDs assigned to
+this story by the latest retrospective) for patterns, gotchas, and naming
 conventions to carry forward.
 
 If `config.yaml` has `brownfield.enabled: true`, also read
@@ -166,6 +167,16 @@ for THIS story: chosen patterns, gotchas, helpers already created, naming conven
 what is irrelevant. Attribute each learning to its source story: `(from {epic}.{story})`.
 
 If no completed siblings exist, write: `(none — first story in this epic)`
+
+**Risk** (header line)
+Score the five risk factors 1–3 (constraint density, blast radius, reversibility,
+verifiability, ambiguity) per `${CLAUDE_PLUGIN_ROOT}/skills/bmad-epics-and-stories/REFERENCE.md`
+§5a and write `**Risk:** <sum> (<tier>) — …`. Score the risk of the RESULT, not the effort.
+A critical score (12–15) is reported to the orchestrator; never re-slice a story because of it.
+
+**Decision citations**
+When a Dev Note or AC rests on an accepted decision, cite it: `[Source: decision-log.md#D-NNN]`
+in Dev Notes, `(D-NNN)` at the end of an AC.
 
 **Dev Agent Record**
 Leave this section EMPTY. The external dev tool fills it during implementation.

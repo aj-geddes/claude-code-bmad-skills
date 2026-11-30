@@ -414,6 +414,20 @@ Source: {{FINDING_3_SOURCE_CITATION}}
 
 ---
 
+## Claims
+
+<!-- Load-bearing findings the plan will depend on (3-7), marked inline as [C-NNN].
+     Status: checked | cited | attested | assumed. See ${CLAUDE_PLUGIN_ROOT}/resources/claims-table.md.
+     Lint: bash "${CLAUDE_PLUGIN_ROOT}/scripts/claims-lint.sh" research-report.md -->
+
+| C-ID | Claim | Status | Backing |
+|------|-------|--------|---------|
+| C-001 | {{LOAD_BEARING_CLAIM_1}} | cited | {{SOURCE_URL_1}} |
+| C-002 | {{LOAD_BEARING_CLAIM_2}} | cited | {{SOURCE_URL_2}} |
+| C-003 | {{LOAD_BEARING_CLAIM_3}} | assumed | {{WHY_UNVERIFIED_AND_HOW_TO_CHECK}} |
+
+---
+
 <!-- VALIDATE MODE ONLY — remove this section for Create/Update -->
 ## Validation Summary
 

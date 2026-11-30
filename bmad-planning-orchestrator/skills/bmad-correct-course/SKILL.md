@@ -179,15 +179,22 @@ Every course-correction MUST produce a decision-log entry. Use this
 format (append newest-first):
 
 ```markdown
-### YYYY-MM-DD — Course Correction: <short title>
+### D-NNN · YYYY-MM-DD — Course Correction: <short title>
+- **Class:** strategic
 - **Decision:** <what changed in the plan>
 - **Rationale:** <why the change was necessary; alternatives considered>
 - **Impact:** <epics added/dropped, stories added/dropped/re-scoped,
   status changes in sprint-status.yaml>
 - **In-progress stories affected:** <list, or "none">
-- **Made by:** bmad-correct-course
-- **Supersedes:** <link to prior entry, if any>
+- **Status:** accepted
+- **Made by:** user via bmad-correct-course
+- **Source:** human | bmad-cq (CQ-NNN) | bmad-advisory (R-NNN) | bmad-retrospective (L-NNN)
+- **Supersedes:** <D-NNN of every decision this replaces, or none>
 ```
+
+Next D-ID = highest `D-NNN` in the log + 1. Mark each superseded entry's status
+`superseded → superseded by D-NNN`, and re-cite the new D-ID in the artifacts the old
+one affected (`${CLAUDE_PLUGIN_ROOT}/resources/decision-traceability.md` §5).
 
 Append to `bmad-output/decision-log.md` using the template at
 [`templates/course-correction.template.md`](templates/course-correction.template.md).

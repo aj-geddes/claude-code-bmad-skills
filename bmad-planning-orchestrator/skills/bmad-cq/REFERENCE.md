@@ -55,12 +55,19 @@ Provisional + High → warn the user and require an isolation note in the story 
    - Plan / scope changes → recommend `bmad-correct-course`.
 6. Append to `decision-log.md` (newest first):
    ```
-   ### YYYY-MM-DD — CQ-NNN: <title> (Provisional)
+   ### D-NNN · YYYY-MM-DD — CQ-NNN: <title> (Provisional)
+   - **Class:** strategic
    - **Decision:** <choice>
    - **Rationale:** <assumption>; alternatives: <others>; reversal cost: <cost>; review: <trigger>
+   - **Affects:** <PRD:FR-..., ARCH:..., Stories:...>
+   - **Status:** accepted
    - **Made by:** <decider> via bmad-cq
-   - **Supersedes:** none | <prior entry>
+   - **Source:** bmad-cq (CQ-NNN)
+   - **Supersedes:** none | D-NNN
    ```
+   Next D-ID = highest `D-NNN` in the log + 1. Write the D-ID back into the CQ block's
+   History (`decided → D-NNN`) so the CQ and the decision point at each other. Rules:
+   `${CLAUDE_PLUGIN_ROOT}/resources/decision-traceability.md`.
 7. If a story now has no Open CQ and is otherwise complete → tell the user it can return to
    `ready-for-dev` (via `bmad-epics-and-stories` validate).
 

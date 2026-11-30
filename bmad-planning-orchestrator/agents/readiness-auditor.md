@@ -144,6 +144,16 @@ For each story file provided, check each item. Mark each: PASS / CONCERNS / FAIL
 - [ ] Each Dev Notes bullet that states an architecture or requirement fact carries a
       `[Source: ...]` tag or `[Inference]` label. Unsourced factual claims are a FAIL.
 
+**Decisions, claims, and risk** (advisory unless noted)
+- [ ] Every Dev Note or AC that rests on a logged decision cites it (`decision-log.md#D-NNN`);
+      nothing contradicts an **accepted** D-ID (a contradiction is a FAIL).
+- [ ] Any artifact with a `## Claims` table: attack the table FIRST — try to refute each C-ID
+      and look for load-bearing assertions with no C-ID. A stale `checked` claim
+      (`scripts/claims-lint.sh <file> --decay`) or an important `assumed` claim with no CQ /
+      review trigger is a CONCERNS.
+- [ ] The story has a `**Risk:**` line; a critical score (12-15) has a logged user approval
+      (D-ID) — missing approval is a CONCERNS.
+
 **Sizing**
 - [ ] Story does not exceed ~7 ACs (flag for split if so).
 - [ ] Owned scope does not span more than ~3-5 files/modules of new logic (judgment call;

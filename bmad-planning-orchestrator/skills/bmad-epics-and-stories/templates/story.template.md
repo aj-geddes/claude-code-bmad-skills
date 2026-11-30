@@ -18,6 +18,11 @@
 **Epic:** {{epic}} — {{Epic Title}}
 **Slug:** {{slug}}
 **Status:** backlog   <!-- lifecycle: backlog -> ready-for-dev -> in-progress -> review -> done -->
+**Risk:** {{score 5-15}} ({{standard | elevated | critical}}) — constraint {{1-3}} · blast {{1-3}} · reversibility {{1-3}} · verifiability {{1-3}} · ambiguity {{1-3}}
+<!-- RISK of the RESULT, not effort: sizes how hard the dev tool must VERIFY it, never how big the story is.
+     5-7 standard · 8-11 elevated · 12-15 critical (the user approves the plan before dev starts).
+     A big, reversible, loud-failing change scores LOW; a 3-line auth or data-migration change scores HIGH.
+     Rubric: ${CLAUDE_PLUGIN_ROOT}/skills/bmad-epics-and-stories/REFERENCE.md#risk-score -->
 
 > Owned by planning until `ready-for-dev`. Sized to one dev-day (~2-8h). No story points.
 
@@ -59,7 +64,8 @@ so that **{{business value}}**.
 
 <!-- LOCKED. Concrete guidance compiled from the planning docs WITH SOURCE CITATIONS.
      Cite every fact: [Source: prd.md#anchor] / [Source: architecture.md#anchor] /
-     [Source: ux-design.md#anchor]. Label your own inferences [Inference]. -->
+     [Source: ux-design.md#anchor] / [Source: decision-log.md#D-NNN] for a logged decision.
+     Label your own inferences [Inference]. An AC that exists because of a decision ends with (D-NNN). -->
 
 - {{Architecture/pattern guidance.}} [Source: architecture.md#{{anchor}}]
 - {{Data model / API contract detail.}} [Source: architecture.md#{{anchor}}]
@@ -78,6 +84,10 @@ so that **{{business value}}**.
 - **Edge cases to cover:** {{error paths, boundaries}}
 
 ## Dependency Maps
+
+<!-- Stories are INDEPENDENT by default. A "Blocked by" edge needs a NAMED reason: this story
+     reads something the other produces (a schema, an API, a module) or needs a decision it makes.
+     A dependency you cannot name is not one — leave it out so the story can run in parallel. -->
 
 - **Blocked by:** {{epic.story}} — {{why}} | {{none}}
 - **Blocks:** {{epic.story}} — {{why}} | {{none}}

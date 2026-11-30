@@ -19,6 +19,9 @@ paths:
   decision_log: "{{OUTPUT_FOLDER}}/decision-log.md"
   project_context: "{{OUTPUT_FOLDER}}/project-context.md"
   cq_log: "{{OUTPUT_FOLDER}}/cq-log.md"
+  project_brain: "{{OUTPUT_FOLDER}}/project-brain.md"
+  advisory_log: "{{OUTPUT_FOLDER}}/advisory-log.md"
+  lessons_learned: "{{OUTPUT_FOLDER}}/lessons-learned.md"
 
 # Clarification questions (bmad-cq). No Lead/BA: the user decides, often provisionally.
 cq:
@@ -38,6 +41,13 @@ brownfield:
   legacy_code: []        # e.g. ["src/**"]
   legacy_docs: []        # e.g. ["specs/**", "plans/**", "tasks/**"]
   new_code: []           # carve-outs for new modules; win over legacy
+
+# Night mode (bmad-night): unattended PLANNING overnight behind a floor (plan only, inside the
+# output folder; nothing becomes ready-for-dev until the morning). OFF by default.
+night:
+  enabled: false
+  initiative: "queue-only"   # queue-only | planning (when the queue runs out, pick planning work:
+                             #   audits, elicitation, claim decay, CQ/advisory reviews)
 
 # Delivery is COUNT-BASED: track stories remaining / completion rate.
 # No story points, no velocity, no burndown.

@@ -52,6 +52,10 @@ Ask the user which intent applies — or infer from context:
 - **Assessing risk or failure modes?** → Reverse Brainstorming, Six Thinking Hats (Black Hat)
 - **Strategic planning or positioning?** → SWOT, Six Thinking Hats (full cycle)
 - **Need parallel idea volume?** → Brainwriting
+- **Anchored, stuck in one view, or too many ideas?** → 13 more techniques (First Principles,
+  Analogical, Constraint Forcing, Pre-Mortem, Morphological Analysis, Question Storming,
+  Assumption Reversal, …) and the anti-bias disciplines (domain rotation, quantity
+  discipline) in [REFERENCE.md](REFERENCE.md).
 
 ## Session Workflow
 

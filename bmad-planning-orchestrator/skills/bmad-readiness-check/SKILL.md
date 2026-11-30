@@ -16,8 +16,8 @@ description: |
 
   Intents supported: Validate (primary).
   Track-adaptive: works for Quick Flow (tech-spec + architecture), BMad Method
-  (PRD + architecture + epics), and Enterprise (all of the above + optional
-  security/DevOps addenda).
+  (PRD + architecture + epics), and Enterprise (all of the above + DevOps plan
+  and threat model).
 allowed-tools: Read, Write, Bash, Glob, Grep, TodoWrite
 ---
 
@@ -121,6 +121,22 @@ The script counts Open / Provisional CQs (`cq-log.md`) and stories whose
 falls before the first release, and any Provisional + High reversal cost
 without an isolation note in the story Dev Notes, as concerns.
 
+#### 3c-ter. Decisions, advisories, claims, and threats
+- **D-IDs** (`resources/decision-traceability.md`): every strategic, `accepted` D-ID is cited
+  in the artifacts its `Affects` names; no artifact contradicts an accepted D-ID (a
+  contradiction is a blocker). `proposed` D-IDs that stories rely on → CONCERNS.
+- **Advisories** (`advisory-log.md`): an open **pause**-tier R-record → CONCERNS (route to
+  `bmad-advisory`). Open inline/silent R-records are informational.
+- **Claims** (`resources/claims-table.md`): for each artifact with a `## Claims` table, run
+  `bash "${CLAUDE_PLUGIN_ROOT}/scripts/claims-lint.sh" <file> --decay`; attack the table first.
+  A stale `checked` claim, or an `assumed` claim a design decision rests on with no CQ or
+  review trigger → CONCERNS.
+- **Threat model** (`threat-model.md`, `bmad-threat-model`): Enterprise with none → FAIL;
+  BMad Method with none while the PRD handles auth / personal data / payments → CONCERNS.
+  A Critical/High threat with no security work item, no Avoid/Transfer response, and no
+  user-accepted residual risk → FAIL; a work item no story cites → CONCERNS.
+- **Risk**: stories scored critical (12–15) without a logged user approval → CONCERNS.
+
 #### 3d. Architecture Quality Spot-Checks
 Verify the architecture document contains:
 - [ ] Architectural pattern stated and justified
@@ -158,6 +174,7 @@ as PASS / CONCERNS / FAIL):
 | Epic traceability (if applicable) | all linked | ≥ 80 % linked | < 80 % |
 | Clarification questions (`cq-log.md`) | 0 Open | Open CQs not yet on a story | Open CQ listed on a story |
 | Existing-project protection (brownfield) | no violation, or disabled | — | any violation (3e) |
+| Decisions / advisories / claims / threats (3c-ter) | clean | any CONCERNS item | contradiction of an accepted D-ID, Enterprise without threat model, unmitigated Critical/High threat |
 
 **Overall verdict rule:**
 - **PASS** — all criteria at PASS threshold, no blockers.

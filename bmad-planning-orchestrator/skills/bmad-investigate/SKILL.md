@@ -200,7 +200,8 @@ draft it now unless the user says otherwise.
 Append to `bmad-output/decision-log.md`:
 
 ```
-## Investigation: [Issue Slug] — [Date]
+### D-NNN · [Date] — Investigation: [Issue Slug]
+- **Class:** tactical · **Status:** accepted · **Made by:** bmad-investigate
 - Symptom: [one sentence]
 - Primary hypothesis: [one sentence]
 - Primary suspected component: [name]

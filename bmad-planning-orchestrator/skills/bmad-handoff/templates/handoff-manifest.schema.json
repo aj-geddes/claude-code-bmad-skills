@@ -15,7 +15,7 @@
   "properties": {
     "schemaVersion": {
       "type": "string",
-      "description": "Semantic version of this manifest schema. Current stable: '1.0'. Consumers should reject manifests with a higher major version than they support.",
+      "description": "Semantic version of this manifest schema. Current stable: '1.1'. Consumers should reject manifests with a higher major version than they support.",
       "pattern": "^\\d+\\.\\d+(\\.\\d+)?$",
       "examples": ["1.0"]
     },
@@ -133,6 +133,32 @@
             "minLength": 1
           },
           "examples": [[], ["1.2.user-model", "1.3.user-auth"]]
+        },
+        "risk": {
+          "type": ["object", "null"],
+          "description": "Optional (added in 1.1). Planning-time RISK of the story's result, scored on five factors (constraint density, blast radius, reversibility, verifiability, ambiguity), each 1-3. Tells the dev tool how hard to VERIFY the result, never how to split or staff it. Null or absent when not scored.",
+          "additionalProperties": false,
+          "required": ["score", "tier"],
+          "properties": {
+            "score": { "type": "integer", "minimum": 5, "maximum": 15 },
+            "tier": { "type": "string", "enum": ["standard", "elevated", "critical"], "description": "5-7 standard, 8-11 elevated, 12-15 critical (human approves the plan before work starts)." },
+            "factors": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "constraintDensity": { "type": "integer", "minimum": 1, "maximum": 3 },
+                "blastRadius": { "type": "integer", "minimum": 1, "maximum": 3 },
+                "reversibility": { "type": "integer", "minimum": 1, "maximum": 3 },
+                "verifiability": { "type": "integer", "minimum": 1, "maximum": 3 },
+                "ambiguity": { "type": "integer", "minimum": 1, "maximum": 3 }
+              }
+            }
+          }
+        },
+        "decisionIds": {
+          "type": "array",
+          "description": "Optional (added in 1.1). D-IDs from decision-log.md that this story cites; the dev tool's review can check the implementation against them.",
+          "items": { "type": "string", "pattern": "^D-[0-9]{3,}$" }
         },
         "acceptanceCriteriaSummary": {
           "type": "array",

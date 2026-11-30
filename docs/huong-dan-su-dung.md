@@ -190,7 +190,7 @@ bmad-init
 
 ### Enterprise
 
-Giống BMad Method, nhưng `bmad-devops` là **bắt buộc** và `bmad-architecture` phải bao gồm phần bảo mật.
+Giống BMad Method, nhưng `bmad-devops` và `bmad-threat-model` (mô hình mối đe dọa STRIDE/DREAD) là **bắt buộc**, chạy sau `bmad-architecture` và trước khi chia story.
 
 ---
 
@@ -206,6 +206,7 @@ Mỗi skill tạo tài liệu thường có ba chế độ: **Create** (tạo m�
 | Trải nghiệm người dùng | `bmad-ux` | "Thiết kế UX" | `DESIGN.md`, `EXPERIENCE.md` |
 | Kiến trúc | `bmad-architecture` | "Thiết kế kiến trúc" | `architecture.md` kèm ADR |
 | Triển khai | `bmad-devops` | "Lập kế hoạch triển khai" | `devops-plan.md` |
+| Bảo mật | `bmad-threat-model` | "Lập mô hình mối đe dọa" | `threat-model.md` |
 | Story | `bmad-epics-and-stories` | "Chia epic và story" | `epics.md`, `stories/*.story.md` |
 | Cổng kiểm tra | `bmad-readiness-check` | "Đã sẵn sàng để code chưa?" | báo cáo `readiness-report-*.md` |
 | Sắp thứ tự | `bmad-sprint-planning` | "Lập sprint plan" | `sprint-status.yaml` |
@@ -255,6 +256,50 @@ Quy tắc cần nhớ:
 - **Chốt tạm** là đủ để story đi tiếp. Mỗi quyết định tạm cần một giả định và một **điều kiện xem lại** cụ thể, ví dụ "trước khi release bản 1.0".
 
 ---
+
+## 6b. Các công cụ dùng xuyên suốt
+
+| Skill / quy ước | Dùng khi | Kết quả |
+|---|---|---|
+| **D-ID** (`decision-log.md`) | Mọi quyết định đều có mã `D-NNN`. Quyết định *chiến lược* do bạn chốt (ghi đầy đủ lý do và phạm vi ảnh hưởng); quyết định *chiến thuật* do skill tự chọn (ghi một dòng). PRD, ADR và story trích lại mã này. | Truy được "vì sao" của từng yêu cầu |
+| `bmad-advisory` | Claude thấy một cách tốt hơn yêu cầu hoặc quyết định đã ghi. Mỗi đề xuất (`R-NNN`) chỉ được nêu một lần; nếu bạn từ chối, nó chỉ được nêu lại khi điều kiện mở lại xảy ra. Đề xuất đi ngược một D-ID đã chốt thì không bao giờ được âm thầm áp dụng. | `advisory-log.md` |
+| `bmad-elicit` | Một phần tài liệu còn mơ hồ hoặc mỏng: "làm rõ phần NFR", "đào sâu phần này" | Bản viết lại (trước/sau) để bạn duyệt |
+| `bmad-retrospective` | Mọi story của một epic đã `done` | `retrospectives/epic-N-retro.md`, `lessons-learned.md` (`L-NNN`) |
+| Claims (`C-NNN`) | Các sự thật mà kế hoạch dựa vào, kèm trạng thái `checked / cited / attested / assumed`. `scripts/claims-lint.sh <file> --decay` báo claim đã cũ khi file mã liên quan thay đổi. | Bảng `## Claims` cuối tài liệu |
+| `project-brain.md` | Tệp ngắn mà phiên mới (hoặc sau khi nén ngữ cảnh) đọc đầu tiên. Hook PreCompact giữ nó cập nhật. | Claude tóm tắt lại hiểu biết trong ≤6 dòng để bạn sửa |
+| Điểm rủi ro story | Mỗi story có `**Risk:**` 5–15. Mức critical (12–15) cần bạn duyệt trước khi chuyển sang `ready-for-dev`. | Trường `risk` trong `handoff-manifest.json` (schema 1.1) |
+
+## 6c. Chạy đêm (`bmad-night`)
+
+Cho Claude **tiếp tục lập kế hoạch** khi bạn vắng mặt (qua đêm, giờ nghỉ trưa…), và sáng ra bạn nhận một danh sách việc cần quyết, đã xếp hạng. Ban đêm Claude chỉ được viết tài liệu kế hoạch. Không code, không test, không chuyển story sang `ready-for-dev`, và không quyết thay bạn.
+
+1. Bật trong `bmad-output/config.yaml`:
+   ```yaml
+   night:
+     enabled: true
+     initiative: "queue-only"   # hoặc "planning": hết việc thì tự chọn việc kế hoạch hữu ích
+   ```
+2. Mở Claude Code ở chế độ cho phép sửa file (accept edits), rồi nói: *"Chạy đêm đến 7h sáng: viết story epic 3, kiểm tra readiness, làm rõ NFR trong PRD."*
+3. Claude mở *charter* (`bmad-output/night/charter-<ngày>.md`) và một hook rào chặn được kích hoạt:
+   - Chỉ được sửa file trong `bmad-output/`.
+   - Không được git commit/push, xóa file, cài gói, build, test, deploy.
+   - Không được chuyển story sang `ready-for-dev` và không được tạo file bàn giao.
+4. Gặp quyết định, Claude làm theo "thang ban đêm":
+   - Lựa chọn đảo ngược được: viết **cả hai phương án** (`night/forks/`).
+   - Lựa chọn một chiều nhưng rủi ro thấp: chọn phương án đề xuất và ghi `D-NNN` ở trạng thái **proposed**.
+   - Lựa chọn rủi ro cao hoặc đi ngược quyết định đã chốt: **mở CQ và gác lại** (`night/parked/`), rồi chuyển sang việc khác.
+5. Sáng ra, chỉ cần gõ bất kỳ tin nhắn nào. Hook sẽ mở khóa, Claude đóng charter và trình bày `night/morning-report-<ngày>.md` theo thứ tự:
+   1. Cần trả lời
+   2. Chọn một phương án
+   3. Duyệt
+   4. Đề xuất
+   5. Bị gác lại
+   6. Nhật ký đêm, gồm cả các lệnh đã bị chặn
+
+Lưu ý:
+- Terminal phải để mở thì phiên mới chạy được.
+- Chạy đêm dùng chung hạn mức sử dụng với ban ngày.
+- Hook rào chặn là lớp bảo vệ chống vượt rào trực tiếp, không phải sandbox tuyệt đối.
 
 ## 7. Bàn giao và bắt đầu code
 

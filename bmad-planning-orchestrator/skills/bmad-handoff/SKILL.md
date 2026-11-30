@@ -73,6 +73,8 @@ For each qualifying story file, extract:
 | `dependencies` | `## Dependency Maps` → blocked-by story IDs (array, may be empty) |
 | `acceptanceCriteriaSummary` | First 3 AC items from `## Acceptance Criteria`, each ≤120 chars |
 | `lockedSectionsNote` | Static string — see schema |
+| `risk` | `**Risk:**` header line → `{score, tier, factors?}`; omit or null when the story has none |
+| `decisionIds` | Every `D-NNN` cited in the story (Dev Notes / ACs), deduplicated; `[]` when none |
 | `devAgentRecord` | Static null — placeholder for the dev tool to populate |
 
 ### 5. Compute wave order
@@ -88,7 +90,7 @@ Write to `{outputFolder}/handoff-manifest.json`.
 
 Use the schema from
 `${CLAUDE_PLUGIN_ROOT}/skills/bmad-handoff/templates/handoff-manifest.schema.json`
-as the structural contract. Populate `schemaVersion: "1.0"`.
+as the structural contract. Populate `schemaVersion: "1.1"`.
 
 Sort stories by `wave` ascending, then by `id` ascending within each wave.
 
@@ -98,7 +100,8 @@ Print a compact summary:
 
 ```
 Handoff manifest written → bmad-output/handoff-manifest.json
-  schemaVersion : 1.0
+  schemaVersion : 1.1
+  critical risk : <K> stories (score 12-15 — the user approves their plan before dev starts)
   stories       : <N> ready-for-dev
   waves         : <W>  (wave 1 has <X> stories, can start immediately)
   output path   : bmad-output/handoff-manifest.json
@@ -113,7 +116,7 @@ See REFERENCE.md for the full schema narrative and adapter notes.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `schemaVersion` | string | yes | Semver string; current = `"1.0"` |
+| `schemaVersion` | string | yes | Semver string; current = `"1.1"` |
 | `generatedAt` | string | yes | ISO-8601 UTC timestamp |
 | `projectName` | string | yes | From project-context.md or user input |
 | `outputFolder` | string | yes | Relative path used to find stories |
@@ -130,6 +133,8 @@ See REFERENCE.md for the full schema narrative and adapter notes.
 | `stories[].dependencies` | array | yes | Story IDs that must complete first |
 | `stories[].acceptanceCriteriaSummary` | array | yes | First 3 AC items, ≤120 chars each |
 | `stories[].lockedSectionsNote` | string | yes | Instruction to dev tools |
+| `stories[].risk` | object\|null | no | `{score 5-15, tier standard\|elevated\|critical, factors?}` (1.1) |
+| `stories[].decisionIds` | array | no | D-IDs the story cites (1.1) |
 | `stories[].devAgentRecord` | null | yes | Dev tool populates; always null at emit time |
 
 `lockedSectionsNote` is always the string:

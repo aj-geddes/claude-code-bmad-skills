@@ -15,7 +15,10 @@
 #
 #   sh "${CLAUDE_PLUGIN_ROOT}/scripts/update-status.sh" decision \
 #       --title <title> --body <text> --skill <skill-name> \
-#       [--supersedes <ref>] [--output <folder>]
+#       [--class strategic|tactical] [--rationale <text>] [--affects <list>] \
+#       [--source <src>] [--supersedes <D-NNN>] [--output <folder>]
+#   The entry gets the next D-ID (highest D-NNN in the log + 1) and is printed.
+#   See resources/decision-traceability.md.
 #
 # story --status values:
 #   backlog | ready-for-dev | in-progress | review | done
@@ -45,6 +48,10 @@ DECISION_TITLE=""
 DECISION_BODY=""
 DECISION_SKILL=""
 DECISION_SUPERSEDES="none"
+DECISION_CLASS="tactical"
+DECISION_RATIONALE=""
+DECISION_AFFECTS=""
+DECISION_SOURCE=""
 OUTPUT_FOLDER="bmad-output"
 
 # --------------------------------------------------------------------------- #
@@ -63,6 +70,10 @@ while [ $# -gt 0 ]; do
     --body)        DECISION_BODY="$2";         shift 2 ;;
     --skill)       DECISION_SKILL="$2";        shift 2 ;;
     --supersedes)  DECISION_SUPERSEDES="$2";   shift 2 ;;
+    --class)       DECISION_CLASS="$2";        shift 2 ;;
+    --rationale)   DECISION_RATIONALE="$2";    shift 2 ;;
+    --affects)     DECISION_AFFECTS="$2";      shift 2 ;;
+    --source)      DECISION_SOURCE="$2";       shift 2 ;;
     --output)      OUTPUT_FOLDER="$2";         shift 2 ;;
     -h|--help)
       grep '^#' "$0" | sed 's/^# \{0,1\}//'
@@ -156,13 +167,34 @@ if [ "$SUBCOMMAND" = "decision" ]; then
 
   DATE_STR=$(date -u +"%Y-%m-%d")
 
-  NEW_ENTRY="### ${DATE_STR} — ${DECISION_TITLE}
-- **Decision:** ${DECISION_BODY}
-- **Rationale:** _(added via update-status.sh — expand as needed)_
-- **Made by:** ${DECISION_SKILL}
-- **Supersedes:** ${DECISION_SUPERSEDES}
+  case "$DECISION_CLASS" in
+    strategic|tactical) ;;
+    *) die "--class must be strategic or tactical (got: $DECISION_CLASS)" ;;
+  esac
 
----"
+  # Next D-ID = highest D-NNN already in the log + 1 (never reused, never skipped).
+  LAST_ID=$(grep -oE '^###[[:space:]]+D-[0-9]+' "$DECISION_LOG" 2>/dev/null \
+    | grep -oE '[0-9]+$' | sed 's/^0*//' | sort -n | tail -1)
+  NEXT_NUM=$(( ${LAST_ID:-0} + 1 ))
+  D_ID=$(printf 'D-%03d' "$NEXT_NUM")
+
+  if [ "$DECISION_CLASS" = "strategic" ]; then
+    NEW_ENTRY="### ${D_ID} · ${DATE_STR} — ${DECISION_TITLE}
+- **Class:** strategic
+- **Decision:** ${DECISION_BODY}
+- **Rationale:** ${DECISION_RATIONALE:-_(expand: why; alternatives considered)_}
+- **Affects:** ${DECISION_AFFECTS:-_(fill in: PRD:FR-..., ARCH:..., Stories:...)_}
+- **Status:** accepted
+- **Made by:** ${DECISION_SKILL}
+- **Source:** ${DECISION_SOURCE:-skill}
+- **Supersedes:** ${DECISION_SUPERSEDES}
+"
+  else
+    NEW_ENTRY="### ${D_ID} · ${DATE_STR} — ${DECISION_TITLE}
+- **Class:** tactical · **Status:** accepted · **Made by:** ${DECISION_SKILL}
+- **Decision:** ${DECISION_BODY}
+"
+  fi
 
   # Insert the entry just before the first "### YYYY-MM-DD" line (newest-first order),
   # or just after the first "---" separator if no prior entry exists yet,
@@ -174,8 +206,8 @@ if [ "$SUBCOMMAND" = "decision" ]; then
   LINENUM=0
   while IFS= read -r dline; do
     LINENUM=$((LINENUM + 1))
-    # Inject before the first existing dated entry (### YYYY-MM-DD)
-    if [ "$INJECTED" -eq 0 ] && printf '%s' "$dline" | grep -qE '^###[[:space:]][0-9]{4}-[0-9]{2}-[0-9]{2}'; then
+    # Inject before the first existing entry (### D-NNN … or legacy ### YYYY-MM-DD)
+    if [ "$INJECTED" -eq 0 ] && printf '%s' "$dline" | grep -qE '^###[[:space:]]+(D-[0-9]+|[0-9]{4}-[0-9]{2}-[0-9]{2})'; then
       printf '%s\n' "$NEW_ENTRY" >> "$TMPFILE"
       printf '\n' >> "$TMPFILE"
       INJECTED=1
@@ -197,7 +229,7 @@ if [ "$SUBCOMMAND" = "decision" ]; then
   fi
 
   mv "$TMPFILE" "$DECISION_LOG"
-  printf '[update-status] decision logged: "%s"  (%s)\n' "$DECISION_TITLE" "$DECISION_LOG"
+  printf '[update-status] %s logged: "%s"  (%s)\n' "$D_ID" "$DECISION_TITLE" "$DECISION_LOG"
   exit 0
 fi
 

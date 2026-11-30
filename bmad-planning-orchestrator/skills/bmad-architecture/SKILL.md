@@ -51,7 +51,7 @@ Always ask which intent applies if ambiguous; never blindly one-shot.
 5. Lock the cross-cutting decisions (API style, data model, state, naming, security) as **ADRs** using the ADR template.
 6. Map **every** FR and NFR to a design decision in the NFR/FR coverage matrix. No orphans.
 7. Fill `architecture.template.md` → `bmad-output/architecture.md`.
-8. Append a one-line summary of each ADR to `decision-log.md`.
+8. Log each ADR as a strategic **D-ID** in `decision-log.md` (`update-status.sh decision --class strategic --affects "ARCH:ADR-00X,..."`) and write the D-ID into the ADR header; tag sections that rest on an accepted decision `(implements D-NNN)` — see `${CLAUDE_PLUGIN_ROOT}/resources/decision-traceability.md`.
 9. Validate (below).
 
 ### Update

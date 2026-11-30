@@ -129,25 +129,36 @@ sh "${CLAUDE_PLUGIN_ROOT}/scripts/update-status.sh" story \
 
 #### Sub-command: decision
 
-Prepends a new dated entry to `decision-log.md`.
+Prepends a new entry with the next **D-ID** to `decision-log.md` and prints the ID
+(see `resources/decision-traceability.md`).
 
 ```sh
 sh "${CLAUDE_PLUGIN_ROOT}/scripts/update-status.sh" decision \
     --title "Chose PostgreSQL over SQLite" \
     --body  "SQLite cannot handle concurrent writes at our expected load." \
     --skill "bmad-architecture" \
-    [--supersedes "<prior-entry-ref>"] \
+    [--class strategic|tactical]      # default tactical
+    [--rationale "<why; alternatives>"] \
+    [--affects "PRD:NFR-004, ARCH:data-model"] \
+    [--source "human | bmad-cq (CQ-003) | ..."] \
+    [--supersedes "D-NNN"] \
     [--output <folder>]
 ```
 
 Entry format (always newest-first):
 ```md
-### YYYY-MM-DD — <title>
+### D-NNN · YYYY-MM-DD — <title>
+- **Class:** strategic
 - **Decision:** <body>
-- **Rationale:** _(added via update-status.sh — expand as needed)_
+- **Rationale:** <why>
+- **Affects:** <type:id, ...>
+- **Status:** accepted
 - **Made by:** <skill>
-- **Supersedes:** <ref | none>
+- **Source:** <source>
+- **Supersedes:** <D-NNN | none>
 ```
+A tactical entry is the heading plus `- **Class:** tactical · **Status:** accepted · **Made by:** <skill>`
+and the decision line.
 
 **Skill usage pattern:**
 ```
@@ -354,12 +365,20 @@ Append after:
   - Epic decomposition rationale (bmad-epics-and-stories)
   - Parallel wave cap or deferred-story decisions (bmad-parallel-plan)
 
-Format (newest first — never rewrite past entries):
-  ### YYYY-MM-DD — <short title>
+Format (newest first — never rewrite past entries): every entry gets a D-ID,
+classified strategic (user decides, full record) or tactical (skill decides, one line).
+Downstream artifacts cite it: "(implements D-NNN)" / [Source: decision-log.md#D-NNN].
+Full rules: resources/decision-traceability.md
+
+  ### D-NNN · YYYY-MM-DD — <short title>
+  - **Class:** strategic | tactical
   - **Decision:** <what>
-  - **Rationale:** <why; alternatives considered>
-  - **Made by:** <skill-name>
-  - **Supersedes:** <prior entry ref, or none>
+  - **Rationale:** <why; alternatives considered>      (strategic)
+  - **Affects:** <PRD:FR-012, ARCH:..., Stories:2.*>   (strategic)
+  - **Status:** proposed | accepted | superseded
+  - **Made by:** <skill-name, or "user via <skill>">
+  - **Source:** <human | skill | bmad-cq (CQ-NNN) | bmad-advisory (R-NNN) | ...>
+  - **Supersedes:** <D-NNN | none>
 ```
 
 ---

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "generatedAt": "2026-06-19T14:30:00Z",
   "projectName": "acme-commerce",
   "outputFolder": "bmad-output",
@@ -26,6 +26,8 @@
         "Given a new developer, when they follow the README quickstart, then local dev server starts within 5 min"
       ],
       "lockedSectionsNote": "Sections Acceptance Criteria, Dev Notes, and Testing are LOCKED. External dev tools must not edit them. Populate only the Dev Agent Record section.",
+      "risk": { "score": 7, "tier": "standard" },
+      "decisionIds": [],
       "devAgentRecord": null
     },
     {

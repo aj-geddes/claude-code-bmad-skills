@@ -77,6 +77,44 @@ trademarks in this software does not grant any rights to use the trademarks
 for any other purpose.
 ```
 
+### bmad-swarm
+
+Release 0.9.0 adapts planning-side ideas from
+[bmad-swarm](https://github.com/odoowallet/fork-BMAD-Swarm) (fork of bmad-swarm by
+Clayton Smith): D-ID decision traceability and tactical/strategic classification
+(`resources/decision-traceability.md`), the advisory layer (`bmad-advisory`), the
+lessons ledger (`bmad-retrospective`), the elicitation method library (`bmad-elicit`),
+the extended brainstorming techniques (`bmad-brainstorm/REFERENCE.md`), the security
+role's STRIDE/DREAD approach (`bmad-threat-model`), the claims table and claim decay
+(`resources/claims-table.md`, `scripts/claims-lint.sh`), the project brain and
+PreCompact flush, the risk-factor score, and night mode with its Night Ladder and
+morning report (`bmad-night`). Everything was rewritten for planning only: bmad-swarm's
+code-writing, testing, review, and merge features were not adopted. Its license:
+
+```text
+MIT License
+
+Copyright (c) 2026 Clayton Smith
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Concepts adopted from the BMAD Method
 
 The following BMAD shapes and ideas are used by this plugin and are credited to

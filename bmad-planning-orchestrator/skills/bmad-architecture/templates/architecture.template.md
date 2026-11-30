@@ -89,7 +89,7 @@ The NFRs that most constrain the design (extracted from the PRD):
 
 ### ADR-001: {Title}
 
-**Status:** Accepted   **Drives:** {FR/NFR IDs}
+**Status:** Accepted   **Drives:** {FR/NFR IDs}   **Decision:** {D-NNN in decision-log.md}
 
 **Context:** {forces}
 
@@ -105,7 +105,7 @@ The NFRs that most constrain the design (extracted from the PRD):
 
 ---
 
-{Repeat ADR block for each decision. Append a one-line summary of each to decision-log.md.}
+{Repeat ADR block for each decision. Log each ADR as a strategic D-ID in decision-log.md (Affects: ARCH:ADR-00X, ...) and write that D-ID into the ADR header. Sections built on a decision say `(implements D-NNN)`.}
 
 ---
 

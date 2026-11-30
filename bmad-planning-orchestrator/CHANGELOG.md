@@ -4,6 +4,46 @@ All notable changes to the **BMAD Planning & Orchestrator** plugin are recorded
 here. The plugin tracks the **BMAD Method v6.x** by the BMAD Code Organization;
 each release notes the upstream line it follows.
 
+## [0.9.0] — 2026-11-30
+
+Tracks upstream **BMAD Method v6.x**. Adapts planning-side features of
+[bmad-swarm](https://github.com/odoowallet/fork-BMAD-Swarm) (MIT); its code-writing,
+testing, review, and merge features were left out (planning-only scope).
+
+### Added
+- `bmad-night` — night mode for planning: a charter (`night/charter-<date>.md`) arms a
+  fail-closed floor hook (edits only inside the output folder; no code, tests, builds,
+  installs, git writes, deletes, `ready-for-dev`, or handoff manifest overnight). Night
+  Ladder: fork reversible choices, propose low-stakes ones, park high-stakes ones as Open
+  CQs. A user prompt lifts the floor; a Stop hook keeps the session on the queue with a
+  no-progress tripwire; `morning-report.sh` builds a ranked six-section morning queue from
+  durable files. Off by default (`night.enabled` in `config.yaml`).
+- `bmad-advisory` — R-NNN recommendations with per-recommendation stakes, three delivery
+  modes, a contradiction floor, and re-open triggers (`advisory-log.md`).
+- `bmad-retrospective` — epic retrospectives and the `lessons-learned.md` L-ID ledger,
+  fed forward into the next epic's stories.
+- `bmad-elicit` — 16 elicitation methods to deepen one weak section of any artifact.
+- `bmad-threat-model` — STRIDE/DREAD threat model and security work items (required on
+  Enterprise) with `scripts/dread-score.sh`.
+- **D-ID decision traceability** (`resources/decision-traceability.md`): tactical vs
+  strategic decisions, `Affects`, status lifecycle, supersession; `update-status.sh
+  decision` assigns the next D-ID; PRD / ADR / story templates cite D-IDs.
+- **Claims table** (`resources/claims-table.md`) and `scripts/claims-lint.sh` with claim
+  decay (`--decay`, read-only git); research template gains a `## Claims` section.
+- **Project brain** (`project-brain.md`, seeded by `bmad-init`) and a PreCompact hook that
+  flushes it into the compaction summary; SessionStart asks for a read-back.
+- **Risk score** on every story (five factors, 5–15 → standard / elevated / critical).
+- `bmad-brainstorm/REFERENCE.md` — 13 more techniques and anti-bias disciplines.
+
+### Changed
+- `handoff-manifest.json` schema **1.0 → 1.1**: optional per-story `risk` and `decisionIds`.
+- Decision-log template and every skill's entry format use `### D-NNN · date — title`.
+- `bmad-help` routes to an open night / pending morning report, pause-tier advisories,
+  the Enterprise threat model, and epics that need a retrospective.
+- `bmad-readiness-check` and `readiness-auditor` check D-ID citations, claims, advisories,
+  threat model, and critical-risk approvals.
+- Story `Blocked by` edges need a named reason (stories are independent by default).
+
 ## [0.8.0] — 2026-11-30
 
 Tracks upstream **BMAD Method v6.x**.

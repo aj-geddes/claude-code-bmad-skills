@@ -38,4 +38,15 @@ if [ -f "$CQ_LOG" ]; then
   sh "${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}/skills/bmad-cq/scripts/cq-count.sh" "$CQ_LOG" --line 2>/dev/null
 fi
 
+# Project brain: comprehension before action (silent when the file is absent)
+if [ -f "${OUTPUT_FOLDER}/project-brain.md" ]; then
+  AWAIT=$(grep -oE '[a-z-]+: *\{status: *awaiting-user' "${OUTPUT_FOLDER}/project-brain.md" 2>/dev/null | cut -d: -f1 | tr '\n' ' ')
+  echo "BMAD brain: read ${OUTPUT_FOLDER}/project-brain.md first, then say back in ≤6 lines (identity · top thread + next action · gates awaiting the user${AWAIT:+: ${AWAIT% }} · anything stale) and ask the user to correct you or say go."
+fi
+
+# Night mode: a charter left open or a morning report waiting
+if [ -f "${OUTPUT_FOLDER}/night/.active" ]; then
+  echo "BMAD night: a night charter is open (${OUTPUT_FOLDER}/night/$(head -1 "${OUTPUT_FOLDER}/night/.active")). Plan only inside ${OUTPUT_FOLDER}/ — see bmad-night."
+fi
+
 exit 0

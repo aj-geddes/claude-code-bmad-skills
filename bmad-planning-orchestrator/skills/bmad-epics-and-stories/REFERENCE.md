@@ -162,6 +162,32 @@ chosen patterns, gotchas, helper modules created, naming conventions settled. Su
 relevant ones into the new story's **Learnings** section so each story compounds context
 rather than rediscovering it. Keep it to what is actionable for THIS story.
 
+Also read `{outputFolder}/lessons-learned.md` (written by `bmad-retrospective`) and the
+latest `retrospectives/epic-*-retro.md` feed-forward table: carry every L-ID it assigns to
+this story, cited as `(L-NNN)`. Lessons with status `retired` are skipped.
+
+---
+
+## 5a. Risk Score
+
+Every story carries a `**Risk:**` header line. It scores the **risk of the result**, not
+the effort — it tells the dev tool how hard to verify the work and never changes sizing,
+waves, or ownership. Score each factor 1–3 and sum (5–15):
+
+| Factor | 1 (low) | 2 (medium) | 3 (high) |
+|---|---|---|---|
+| **Constraint density** | few independent invariants | several interacting invariants | dense binding invariants (protocols, migrations, concurrency) |
+| **Blast radius** | one module | ripples into other stories / components | system-wide, public contract, or data model |
+| **Reversibility** | trivially revertable | revertable with effort | irreversible or world-facing (data migration, money, publish) |
+| **Verifiability** | errors surface loudly (tests / types catch them) | partial coverage, some quiet paths | silent-error prone (numerics, races, security, data loss) |
+| **Ambiguity** | "correct" fully specified | needs some interpretation | exploratory / contested |
+
+Tiers: **5–7 standard** · **8–11 elevated** · **12–15 critical**. A critical story is shown to
+the user with its plan before it can become `ready-for-dev` (log the approval as a D-ID), and
+its Testing section should name the extra verification it needs (independent review, security
+check, migration rehearsal). `bmad-handoff` exports the score as `risk`. Adapted from the
+bmad-swarm risk router.
+
 ---
 
 ## 6. epics.md Structure

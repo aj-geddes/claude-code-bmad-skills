@@ -110,14 +110,14 @@ you which skill to run next.
 
 ---
 
-## Skill catalog (22 skills)
+## Skill catalog (27 skills)
 
 **Orchestration spine**
 - `bmad-help` — “what do I run next?” router; skips optional phases
 - `bmad-init` — interactive track selection; scaffolds workspace, `decision-log.md`, `project-context.md`
 
 **Analysis**
-- `bmad-brainstorm` — structured ideation (SCAMPER, SWOT, 5 Whys, …)
+- `bmad-brainstorm` — structured ideation (SCAMPER, SWOT, 5 Whys, … plus 13 more techniques and anti-bias disciplines)
 - `bmad-research` — market / domain / technical research (web-sourced, cited)
 - `bmad-product-brief` — product brief *(Create / Update / Validate)*
 - `bmad-prfaq` — Working-Backwards press release + FAQ
@@ -132,22 +132,34 @@ you which skill to run next.
 - `bmad-architecture` — `architecture.md` + ADRs; systematic NFR coverage; **semantic-conflict prevention**
 - `bmad-devops` — `devops-plan.md`: local / dev / staging / production on cloud, on-prem or hybrid; tool selection (Docker, Kubernetes, Terraform, Ansible, CI systems, Argo CD / Flux); artifact catalog; parity & local simulation; config & secrets inventory, CI/CD design, rollback, runbooks → DevOps work items
 - `bmad-epics-and-stories` — shards into epics + `{epic}.{story}.{slug}.story.md` compiled-context stories with **owned-file scope**
-- `bmad-readiness-check` — PASS / CONCERNS / FAIL gate before handoff
+- `bmad-threat-model` — STRIDE/DREAD `threat-model.md` from the architecture → security work items for stories (required on Enterprise; never audits code)
+- `bmad-readiness-check` — PASS / CONCERNS / FAIL gate before handoff (also checks D-ID citations, claims, advisories, threats)
 
 **Orchestration & handoff**
 - `bmad-sprint-planning` — `sprint-status.yaml` roadmap (sequencing only — no points/velocity/burndown)
 - `bmad-parallel-plan` — dependency DAG → conflict-free **waves** with worktree branches + merge order
-- `bmad-handoff` — tool-agnostic `handoff-manifest.json` for external dev runners
+- `bmad-handoff` — tool-agnostic `handoff-manifest.json` for external dev runners (schema 1.1 adds per-story `risk` and `decisionIds`)
 
 **Cross-phase & meta**
 - `bmad-correct-course` — mid-stream scope change → re-plan (never re-code)
 - `bmad-investigate` — forensic, evidence-graded triage → a story to hand off
 - `bmad-cq` — clarification questions with **provisional** decisions (no Lead/BA needed): Raise / Decide / Review / Reverse; Open CQs block `ready-for-dev`
+- `bmad-advisory` — stakes-judged recommendations (R-IDs): silent / inline / pause, never silently overriding an accepted decision; one pitch, re-open only on a stated trigger
+- `bmad-elicit` — deepen one weak section of any planning artifact with 16 elicitation methods (Socratic, Edge Case Mining, Pre-Mortem, Evidence Demand, …)
+- `bmad-retrospective` — epic retrospective from planning-side evidence → `lessons-learned.md` (L-IDs) fed into the next epic's stories
+- `bmad-night` — **night mode**: keep planning unattended (`/sleep`-style) behind a fail-closed floor — plan only, nothing becomes ready-for-dev — then a ranked **morning report** (off by default)
 - `bmad-document-project` — brownfield current-state docs, including the existing spec / plan / task conventions (read-only)
 - `bmad-builder` — scaffold/validate custom **planning** skills
 
 Plus **planning subagents** (`story-author`, `epic-scoper`, `readiness-auditor`)
-for fan-out, and hooks that nudge you to the next step.
+for fan-out, and hooks that nudge you to the next step, flush the **project brain**
+(`project-brain.md`) before compaction, and run the night floor.
+
+**Traceability across the plan:** every decision gets a **D-ID** (`decision-log.md`) that PRD
+requirements, ADRs, and story ACs cite; load-bearing facts get **C-IDs** in a claims table
+(`scripts/claims-lint.sh` flags stale ones); stories carry a 5-factor **risk score** that tells
+the dev tool how hard to verify the result. See `resources/decision-traceability.md` and
+`resources/claims-table.md`.
 
 **Companion plugins in the same marketplace** (dev-time, installed separately):
 - `bmad-cq-gate` — before coding a story, Claude must have you decide its Open CQs; code edits

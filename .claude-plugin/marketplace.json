@@ -5,7 +5,7 @@
     "url": "https://github.com/aj-geddes"
   },
   "description": "A community marketplace hosting the BMAD Planning & Orchestrator — a Claude Code harness for the BMAD Method by the BMAD Code Organization, focused on planning, roadmapping, and conflict-free parallel orchestration. Also hosts two companions: bmad-cq-gate (decide CQs before coding) and pixi-env (pixi-only environments).",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "plugins": [
     {
       "name": "bmad-planning-orchestrator",
@@ -26,7 +26,7 @@
         "parallel-workstreams",
         "context-engineering"
       ],
-      "version": "0.8.0"
+      "version": "0.9.0"
     },
     {
       "name": "bmad-cq-gate",

@@ -38,6 +38,11 @@ This file maps every skill in the BMAD Planning & Orchestrator plugin to its ups
 | `bmad-correct-course` | `bmad-correct-course` | Cross-phase correction | Mid-stream scope / architecture change handler; minimum-blast-radius re-shard; routes to epics-and-stories, sprint-planning, or parallel-plan as needed |
 | `bmad-investigate` | `bmad-investigate` | Cross-phase triage | Forensic bug triage; graded evidence (A/B/C); hypothesis ranking; produces investigation case file + optional fix story |
 | `bmad-cq` | *(extension — no direct upstream skill)* | Cross-phase decision desk | Clarification questions with **Provisional** decisions for teams with no Lead/BA; extends upstream's decision log + `bmad-correct-course` (Raise / Decide / Review / Reverse / Status) |
+| `bmad-threat-model` | *(extension — adapts ideas from bmad-swarm's security role)* | Phase 3: Solutioning (required Enterprise) | STRIDE/DREAD `threat-model.md` from the architecture; THR-NNN threats, mitigations mapped to component + NFR, residual-risk register, Security work items (SWI-NN) for story creation; never audits code or scans CVEs |
+| `bmad-advisory` | *(extension — adapts bmad-swarm's advisory layer)* | Cross-phase advisory desk | Stakes-judged R-NNN recommendations (silent / inline / pause), contradiction floor, one-pitch rule with re-open triggers; accepted R → D-NNN in decision-log (Raise / Decide / Reopen-scan / Status) |
+| `bmad-elicit` | advanced elicitation | Cross-phase quality pass | Deepens ONE weak section of any planning artifact with 16 focused methods; before/after rewrite approved by the user; decisions → D-IDs, unknowns → CQ, unverified claims → `assumed` C-IDs. Method library adapted from bmad-swarm |
+| `bmad-retrospective` | `bmad-retrospective` | Cross-phase / post-epic (SM) | Epic retrospective from planning-side evidence only; sourced L-NNN lessons in `lessons-learned.md` (observed → promoted → retired); human-gated promotion with a D-ID; feeds L-IDs into next-epic stories. L-ID ledger adapted from bmad-swarm |
+| `bmad-night` | *(extension — adapts bmad-swarm's `/sleep` night mode to planning only)* | Cross-phase runtime | Unattended planning behind a fail-closed floor hook (edits only inside the output folder; no code / tests / git writes / ready-for-dev); Night Ladder fork / propose / park; deterministic morning report |
 | `bmad-builder` | `bmad-bmb-builder` | Meta / tooling | Scaffolds and validates new planning/orchestration skills for this plugin; enforces scope law |
 
 ---
@@ -54,7 +59,8 @@ Phase 2: Planning (required)
   BMad / Enterprise: bmad-prd
 
 Phase 3: Solutioning (track-dependent)
-  bmad-architecture, bmad-ux (optional), bmad-devops, bmad-readiness-check
+  bmad-architecture, bmad-ux (optional), bmad-devops, bmad-threat-model,
+  bmad-readiness-check
 
 Phase 4: Implementation handoff (required)
   bmad-epics-and-stories → bmad-sprint-planning
@@ -63,7 +69,11 @@ Phase 4: Implementation handoff (required)
 
 Cross-phase (any point):
   bmad-init, bmad-help, bmad-correct-course,
-  bmad-investigate, bmad-cq, bmad-builder
+  bmad-investigate, bmad-cq, bmad-advisory, bmad-elicit,
+  bmad-retrospective, bmad-night, bmad-builder
+
+Shared conventions (resources/): decision-traceability.md (D-IDs),
+  claims-table.md (C-IDs); project-brain.md seeded by bmad-init
 ```
 
 ---

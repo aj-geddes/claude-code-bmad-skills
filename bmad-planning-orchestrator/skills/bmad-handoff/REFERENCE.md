@@ -13,7 +13,7 @@ dependency on any specific runner.
 
 ```json
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "generatedAt": "2026-06-19T14:30:00Z",
   "projectName": "my-project",
   "outputFolder": "bmad-output",
@@ -23,7 +23,7 @@ dependency on any specific runner.
 
 | Field | Description |
 |---|---|
-| `schemaVersion` | Semver string. Tools should reject or warn on unknown major versions. Current stable: `"1.0"`. |
+| `schemaVersion` | Semver string. Tools should reject or warn on unknown major versions. Current stable: `"1.1"` (1.1 added the optional `risk` and `decisionIds` story fields). |
 | `generatedAt` | ISO-8601 UTC timestamp of when the manifest was written. |
 | `projectName` | Human-readable project name. Sourced from `project-context.md` or user input. |
 | `outputFolder` | The relative path (from project root) where story files live. Useful for tools that need to resolve `storyFilePath`. |
@@ -54,9 +54,17 @@ dependency on any specific runner.
     "Given a successful payment, when webhook fires, then order is confirmed and email is sent"
   ],
   "lockedSectionsNote": "Sections Acceptance Criteria, Dev Notes, and Testing are LOCKED. External dev tools must not edit them. Populate only the Dev Agent Record section.",
+  "risk": { "score": 12, "tier": "critical",
+            "factors": { "constraintDensity": 2, "blastRadius": 3, "reversibility": 3, "verifiability": 2, "ambiguity": 2 } },
+  "decisionIds": ["D-004", "D-009"],
   "devAgentRecord": null
 }
 ```
+
+`risk` (optional, 1.1) comes from the story's `**Risk:**` header line; `decisionIds` (optional, 1.1)
+lists every `D-NNN` the story cites. Risk sizes how hard the dev tool should **verify** the
+result (standard 5–7 / elevated 8–11 / critical 12–15 — critical asks for human approval of the
+plan before work starts). It never changes waves, ownership, or how the story is split.
 
 #### Field-by-field
 

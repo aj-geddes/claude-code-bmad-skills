@@ -37,6 +37,11 @@ CQ_OPEN="$(get CQ_OPEN)"
 CQ_PROVISIONAL="$(get CQ_PROVISIONAL)"
 CQ_BLOCKED_COUNT="$(get CQ_BLOCKED_COUNT)"
 CQ_BLOCKED_IDS="$(get CQ_BLOCKED_IDS)"
+HAS_THREAT="$(get HAS_THREAT)"
+NIGHT_OPEN="$(get NIGHT_OPEN)"
+MORNING_PENDING="$(get MORNING_PENDING)"
+ADVISORY_PAUSE="$(get ADVISORY_PAUSE)"
+RETRO_DUE="$(get RETRO_DUE)"
 
 # Track flags
 needs_arch=0; needs_epics=0; needs_prd=0
@@ -49,7 +54,18 @@ esac
 
 SKILL=""; WHY=""; NOTE=""
 
-if [ "${HAS_CTX:-0}" != "1" ]; then
+if [ "${NIGHT_OPEN:-0}" = "1" ]; then
+  SKILL="bmad-night"
+  WHY="A night charter is open. If the user is back, run Wake (close the charter, generate the morning report) before anything else."
+  NOTE="While the charter is open the night floor allows planning edits inside the output folder only."
+elif [ "${MORNING_PENDING:-0}" = "1" ]; then
+  SKILL="bmad-night"
+  WHY="A morning report is waiting. Walk the user through ANSWER THESE and PICK ONE before new planning."
+  NOTE="When done, the skill marks it reviewed (night/.reviewed-<report-name>)."
+elif [ "${ADVISORY_PAUSE:-0}" -gt 0 ]; then
+  SKILL="bmad-advisory"
+  WHY="${ADVISORY_PAUSE} pause-tier recommendation(s) are open in advisory-log.md. Get the user's accept/reject before building further on the affected artifacts."
+elif [ "${HAS_CTX:-0}" != "1" ]; then
   SKILL="bmad-init"
   WHY="No project-context.md — the project is not initialized. Establish project context and CONFIRM the track."
   NOTE="Analysis (bmad-product-brief / bmad-research / bmad-brainstorm) is optional; offer it but do not require it."
@@ -72,14 +88,18 @@ elif [ "$needs_arch" = "1" ] && [ "${HAS_ARCH:-0}" != "1" ]; then
   SKILL="bmad-architecture"
   WHY="No architecture.md. This track requires solutioning before stories."
   if [ "$TRACK" = "enterprise" ]; then
-    NOTE="Enterprise: include security planning here; bmad-devops (deployment plan) follows."
+    NOTE="Enterprise: bmad-devops (deployment plan) and bmad-threat-model (security) follow."
   fi
 elif [ "$TRACK" = "enterprise" ] && [ "${HAS_DEVOPS:-0}" != "1" ]; then
   SKILL="bmad-devops"
   WHY="No devops-plan.md. Enterprise requires environment and deployment planning before epics and stories."
+elif [ "$TRACK" = "enterprise" ] && [ "${HAS_THREAT:-0}" != "1" ]; then
+  SKILL="bmad-threat-model"
+  WHY="No threat-model.md. Enterprise requires a STRIDE/DREAD threat model before epics and stories, so security work items become stories."
 elif [ "$needs_epics" = "1" ] && [ "${HAS_EPICS:-0}" != "1" ]; then
   SKILL="bmad-epics-and-stories"
   WHY="No epics.md. Break the PRD into epics before story compilation."
+  [ "$TRACK" = "bmad-method" ] && [ "${HAS_THREAT:-0}" != "1" ] && NOTE="If the PRD handles auth, personal data, or payments, run bmad-threat-model first (optional on this track)."
 elif [ "${HAS_STORIES:-0}" != "1" ]; then
   SKILL="bmad-epics-and-stories"
   WHY="No story files yet. Compile ready-for-dev story context objects."
@@ -93,6 +113,9 @@ elif [ "${STORY_COUNT:-0}" -gt 0 ] && [ "${READY_COUNT:-0}" -lt "${STORY_COUNT:-
   SKILL="bmad-epics-and-stories"
   WHY="${remaining} of ${STORY_COUNT} stories are not yet ready-for-dev. Finish compiling their context objects."
   NOTE="Delivery is count-based: ${READY_COUNT}/${STORY_COUNT} ready. No velocity/points/burndown."
+elif [ -n "${RETRO_DUE:-}" ]; then
+  SKILL="bmad-retrospective"
+  WHY="Every story of epic(s) ${RETRO_DUE} is done and no retrospective exists yet. Capture lessons (L-IDs) and feed them into the next epic's stories."
 elif [ "${BEYOND_COUNT:-0}" -gt 0 ]; then
   SKILL="(none — implementation underway externally)"
   WHY="Stories have advanced past ready-for-dev (in-progress/review/done). Implementation is running in an external dev tool — outside this plugin's scope."

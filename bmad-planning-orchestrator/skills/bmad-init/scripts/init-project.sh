@@ -6,6 +6,7 @@
 #   <output>/config.yaml          (created once; re-run updates name/track only)
 #   <output>/decision-log.md      (seeded from template ONLY if missing/empty)
 #   <output>/project-context.md   (seeded from template ONLY if missing/empty)
+#   <output>/cq-log.md, project-brain.md, advisory-log.md  (seeded ONLY if missing/empty)
 #
 # Stops (exit 3) before writing if the output folder holds non-BMAD files.
 #
@@ -139,7 +140,8 @@ if [ "$IS_WORKSPACE" = false ] && [ "$ADOPT" = false ] && [ -d "$OUTPUT_FOLDER" 
       case "$(basename "$f")" in
         product-brief*.md|competitive-snapshot.md|persona-notes.md|\
         brainstorming-report.md|brainstorm-*.md|swot-draft.md|research-report.md|\
-        decision-log.md|project-context.md|cq-log.md) continue ;;
+        decision-log.md|project-context.md|cq-log.md|project-brain.md|advisory-log.md|\
+        lessons-learned.md) continue ;;
       esac
     fi
     FOREIGN="${FOREIGN}  ${f}
@@ -245,6 +247,10 @@ seed_if_empty "$DECISION_LOG" "${TEMPLATE_DIR}/decision-log.template.md" "Decisi
 seed_if_empty "$PROJECT_CONTEXT" "${TEMPLATE_DIR}/project-context.template.md" "Project Context"
 # cq-log.md — clarification questions with provisional decisions (bmad-cq)
 seed_if_empty "${OUTPUT_FOLDER}/cq-log.md" "${SKILL_DIR}/../bmad-cq/templates/cq-log.template.md" "CQ Log"
+# project-brain.md — the short file a fresh / compacted session reads first
+seed_if_empty "${OUTPUT_FOLDER}/project-brain.md" "${TEMPLATE_DIR}/project-brain.template.md" "Project Brain"
+# advisory-log.md — R-NNN recommendations (bmad-advisory)
+seed_if_empty "${OUTPUT_FOLDER}/advisory-log.md" "${SKILL_DIR}/../bmad-advisory/templates/advisory-log.template.md" "Advisory Log"
 
 echo ""
 echo -e "${GREEN}${BOLD}Workspace ready.${NC}"

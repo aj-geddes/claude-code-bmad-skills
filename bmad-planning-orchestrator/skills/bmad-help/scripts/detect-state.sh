@@ -73,6 +73,7 @@ echo ""
 echo -e "${BLUE}Solutioning:${NC}"
 mark "$OUT/architecture*.md $OUT/solutioning/architecture*.md" "architecture"; HAS_ARCH=$?
 mark "$OUT/devops-plan*.md $OUT/solutioning/devops-plan*.md" "devops-plan"; HAS_DEVOPS=$?
+mark "$OUT/threat-model*.md $OUT/solutioning/threat-model*.md" "threat-model"; HAS_THREAT=$?
 echo ""
 
 echo -e "${BLUE}Implementation-handoff:${NC}"
@@ -163,6 +164,30 @@ echo -e "${BLUE}Inferred phase:${NC} ${YELLOW}${PHASE}${NC}"
 echo -e "${BLUE}Track:${NC} ${YELLOW}${TRACK}${NC}"
 echo ""
 
+# --- Cross-phase signals: night mode, advisories, epics waiting for a retrospective ---
+NIGHT_OPEN=0; [ -f "$OUT/night/.active" ] && NIGHT_OPEN=1
+MORNING_PENDING=0
+latest_report=$(ls -1t "$OUT"/night/morning-report-*.md 2>/dev/null | head -1)
+if [ -n "$latest_report" ] && [ ! -f "$OUT/night/.reviewed-$(basename "$latest_report")" ]; then MORNING_PENDING=1; fi
+ADVISORY_PAUSE=0
+if [ -f "$OUT/advisory-log.md" ]; then
+  ADVISORY_PAUSE=$(awk '/<!--/{c=1} /-->/{c=0;next} !c && /^\|[[:space:]]*R-[0-9]+/ && /\|[[:space:]]*pause[[:space:]]*\|/ && /\|[[:space:]]*(open|reopened)[[:space:]]*\|/ {n++} END{print n+0}' "$OUT/advisory-log.md")
+fi
+RETRO_DUE=""
+if [ -n "$STORY_DIR" ]; then
+  for ep in $(ls "$STORY_DIR"/*.story.md 2>/dev/null | sed -E 's#.*/([^./]+)\.[^.]+\..*#\1#' | sort -u); do
+    total=0; done_n=0
+    for sf in "$STORY_DIR/$ep".*.story.md; do
+      [ -f "$sf" ] || continue
+      total=$((total+1))
+      grep -qiE '^\*\*Status:\*\*[[:space:]]*done' "$sf" && done_n=$((done_n+1))
+    done
+    if [ "$total" -gt 0 ] && [ "$done_n" -eq "$total" ] && [ ! -f "$OUT/retrospectives/epic-${ep}-retro.md" ]; then
+      RETRO_DUE="${RETRO_DUE:+$RETRO_DUE,}${ep}"
+    fi
+  done
+fi
+
 # Machine-readable tail (consumed by recommend-next.sh)
 echo "PHASE=${PHASE}"
 echo "TRACK=${TRACK}"
@@ -175,6 +200,11 @@ echo "HAS_EPICS=$([ $HAS_EPICS -eq 0 ] && echo 1 || echo 0)"
 echo "HAS_UX=$([ $HAS_UX -eq 0 ] && echo 1 || echo 0)"
 echo "HAS_ARCH=$([ $HAS_ARCH -eq 0 ] && echo 1 || echo 0)"
 echo "HAS_DEVOPS=$([ $HAS_DEVOPS -eq 0 ] && echo 1 || echo 0)"
+echo "HAS_THREAT=$([ $HAS_THREAT -eq 0 ] && echo 1 || echo 0)"
+echo "NIGHT_OPEN=${NIGHT_OPEN}"
+echo "MORNING_PENDING=${MORNING_PENDING}"
+echo "ADVISORY_PAUSE=${ADVISORY_PAUSE}"
+echo "RETRO_DUE=${RETRO_DUE}"
 echo "HAS_STORIES=$([ $HAS_STORIES -eq 0 ] && echo 1 || echo 0)"
 echo "STORY_COUNT=${STORY_COUNT}"
 echo "READY_COUNT=${READY_COUNT}"

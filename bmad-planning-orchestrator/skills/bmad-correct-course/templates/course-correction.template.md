@@ -1,4 +1,5 @@
-### {{DATE}} — Course Correction: {{CHANGE_TITLE}}
+### {{D_ID}} · {{DATE}} — Course Correction: {{CHANGE_TITLE}}
+- **Class:** strategic
 - **Decision:** {{WHAT_CHANGED_IN_THE_PLAN}}
 - **Rationale:** {{WHY_NECESSARY_ALTERNATIVES_CONSIDERED}}
 - **Impact:**
@@ -10,5 +11,7 @@
   - Stories re-scoped: {{STORIES_RESCOPED | none}}
   - sprint-status.yaml: {{RESEQUENCED_YES_NO_AND_NOTES}}
 - **In-progress stories affected:** {{IN_PROGRESS_STORIES | none}}
-- **Made by:** bmad-correct-course
-- **Supersedes:** {{PRIOR_ENTRY_LINK | none}}
+- **Status:** accepted
+- **Made by:** user via bmad-correct-course
+- **Source:** {{SOURCE | human}}
+- **Supersedes:** {{SUPERSEDED_D_IDS | none}}

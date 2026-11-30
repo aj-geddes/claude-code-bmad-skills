@@ -25,9 +25,10 @@ it off instead. This is the line reviewers must protect (`bmad-builder`'s
 .claude-plugin/marketplace.json          # marketplace "bmad-method-harness", one plugin entry → ./bmad-planning-orchestrator
 bmad-planning-orchestrator/
 ├── .claude-plugin/plugin.json           # manifest: name, version, userConfig, hooks path
-├── skills/<skill>/SKILL.md              # 22 auto-discovered, model-invoked skills (+ REFERENCE.md, scripts/, templates/)
+├── skills/<skill>/SKILL.md              # 27 auto-discovered, model-invoked skills (+ REFERENCE.md, scripts/, templates/)
 ├── agents/*.md                          # planning subagents (story-author, epic-scoper, readiness-auditor)
-├── hooks/hooks.json + scripts/          # SessionStart context load + Stop "next step" nudge
+├── hooks/hooks.json + scripts/          # SessionStart context, Stop nudge, PreCompact brain flush,
+│                                        #   bmad-night floor/wake/continue (dormant unless a charter is open)
 ├── scripts/*                            # SHARED utils referenced by skills via ${CLAUDE_PLUGIN_ROOT}
 └── resources/*.md                       # guides + bmad-method-mapping.md (skill→upstream credit)
 ```
@@ -65,6 +66,12 @@ bmad-planning-orchestrator/
   source-cited Dev Notes, Owned File/Module Scope, and **locked** Acceptance
   Criteria / Dev Notes / Testing. The `handoff-manifest.json` schema is a stable
   versioned interface — bump `schemaVersion` on change.
+- **Decisions have D-IDs.** Every decision-log entry is `### D-NNN · date — title`
+  (strategic = user decides, full record; tactical = one line). Artifacts cite them.
+  `scripts/update-status.sh decision` assigns the next ID. See
+  `resources/decision-traceability.md`.
+- **Night mode is still planning.** `bmad-night` + its hooks must never allow code,
+  tests, builds, git writes, `ready-for-dev`, or deciding for the user overnight.
 - **SKILL.md ≤ ~5K tokens**, overflow into `REFERENCE.md`. Every `SKILL.md` ends
   with the BMAD attribution footer.
 
